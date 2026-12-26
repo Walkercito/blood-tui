@@ -54,7 +54,7 @@ nix profile add github:Walkercito/blood-tui     # install it
 ```
 
 Linux only, x86_64 and aarch64: the flake has no macOS package yet, so use another way to install there. It builds
-blood-tui from source, which takes a few minutes. Append a tag, such as `github:Walkercito/blood-tui/v0.1.59`, to stay on one
+blood-tui from source, which takes a few minutes. Append a tag, such as `github:Walkercito/blood-tui/v0.2.0`, to stay on one
 release. It does not install the `bc` core; nixpkgs has it as `blood-core`.
 
 ## Manual install

@@ -1,8 +1,11 @@
 # Changelog
 
-All notable changes to blood-tui are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## 0.2.0 — 2026-12-26
+
+- Fork `hc-tui` as `blood-tui` for `blood-core` (`bc`).
+- Use `bc` for core startup, remote connections, machine login, and installation.
+- Use `BC_*` environment variables, `blood-core` paths, and `blood-tui` UI config.
+- Rewrite the README and installation links for `Walkercito/blood-tui`.
 
 ## Unreleased
 

@@ -9,7 +9,7 @@ A fork of [`hc-tui`](https://github.com/followcat/hc-tui), changed to speak
 blood-core and to carry its name. Run coding agents locally, inside Docker
 containers, on headless servers, or over plain SSH.
 
-[![Version](https://img.shields.io/badge/version-v0.1.59-0f6b5f)](https://github.com/Walkercito/blood-tui/tags)
+[![Version](https://img.shields.io/badge/version-v0.2.0-0f6b5f)](https://github.com/Walkercito/blood-tui/tags)
 [![CI](https://github.com/Walkercito/blood-tui/actions/workflows/ci.yml/badge.svg)](https://github.com/Walkercito/blood-tui/actions/workflows/ci.yml)
 [![Rust 2024](https://img.shields.io/badge/rust-edition%202024-b7410e)](Cargo.toml)
 [![Zig 0.16.0](https://img.shields.io/badge/zig-0.16.0-f7a41d)](tools/install-zig.sh)

@@ -127,5 +127,5 @@ jobs:
           --title "blood-tui $GITHUB_REF_NAME"
           --notes "Install: sh scripts/install.sh, or fetch an archive
           and verify it against sha256sums.txt. See
-          https://github.com/Walkercito/blood-tui#install"
+          https://github.com/Walkercito/blood-tui#start"
           dist/*.tar.gz dist/install.sh dist/sha256sums.txt
