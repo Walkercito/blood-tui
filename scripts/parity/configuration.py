@@ -139,7 +139,7 @@ def run(owners, config, compare, size, decoder, out, result):
         else:
             send(binding(config, 'settings'))
         # Theme opens first; `j` previews the next theme live without a
-        # write. The reference and hc-tui restore that preview on Esc.
+        # write. The reference and blood-tui restore that preview on Esc.
         compare('settings-' + entry + '-open', required=('settings', 'catppuccin'),
                 paint=False, geometry=False)
         send(b'j')

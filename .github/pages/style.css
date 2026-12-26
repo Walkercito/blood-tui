@@ -1,4 +1,4 @@
-/* hc-tui GitHub Pages — modern terminal-craft design system
+/* blood-tui GitHub Pages — modern terminal-craft design system
    Catppuccin Mocha (dark) & Catppuccin Latte (light), zero external assets. */
 
 :root {
@@ -35,7 +35,7 @@
   --accent-2-soft: rgba(203, 166, 247, 0.13);
   --accent-3-soft: rgba(148, 226, 213, 0.13);
 
-  /* Semantic agent state markers matching crates/hc-tui/src/chrome/status.rs */
+  /* Semantic agent state markers matching crates/blood-tui/src/chrome/status.rs */
   --state-blocked: #f38ba8;
   --state-done: #94e2d5;
   --state-working: #f9e2af;
@@ -345,7 +345,7 @@ p {
   padding-inline: 1.1rem;
 }
 
-/* Status dots — subtle luminous cues matching hc-tui's sidebar markers */
+/* Status dots — subtle luminous cues matching blood-tui's sidebar markers */
 .dot {
   display: inline-block;
   width: 0.55rem;

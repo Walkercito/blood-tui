@@ -6,7 +6,7 @@
 # Extra arguments are passed to `cargo test`.
 set -u
 
-root=$(mktemp -d "${TMPDIR:-/tmp}/hc-tui-testtmp.XXXXXX") || exit 1
+root=$(mktemp -d "${TMPDIR:-/tmp}/blood-tui-testtmp.XXXXXX") || exit 1
 trap 'rm -rf "$root"' EXIT
 
 status=0

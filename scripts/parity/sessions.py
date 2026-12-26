@@ -22,7 +22,7 @@ def digest(path):
 def scratch_environment(root):
     env = {'PATH': str(root / 'bin') + ':/usr/bin:/bin', 'LANG': 'C.UTF-8',
            'TERM': 'xterm-256color', 'COLORTERM': 'truecolor', 'SHELL': '/bin/sh',
-           'HERDR_DISABLE_SOUND': '1'}
+           'BLOOD_TUI_DISABLE_SOUND': '1'}
     for key, name in [('HOME', 'h'), ('XDG_CONFIG_HOME', 'c'),
                       ('XDG_STATE_HOME', 's'), ('XDG_RUNTIME_DIR', 'r'),
                       ('XDG_CACHE_HOME', 'a'), ('TMPDIR', 'tmp')]:
@@ -103,7 +103,7 @@ def pin_one_shot_popup(env):
     """Pin the audited popup binding to a one-shot popup in the candidate's
     private config.
 
-    hc-tui treats a `type = "popup"` command that only starts a shell as its
+    blood-tui treats a `type = "popup"` command that only starts a shell as its
     per-tab persistent float unless `persistent = false` says otherwise; the
     reference has no such choice and always runs a one-shot popup. herdr
     reports an unknown key as a config diagnostic (a toast over row 0), so
@@ -124,7 +124,7 @@ def pin_one_shot_popup(env):
 def pin_reference_lock_key(env):
     """Give the candidate herdr's fixed Ctrl+G keyboard lock.
 
-    hc-tui's `keys.toggle_lock` defaults to `prefix+ctrl+g`, which its help
+    blood-tui's `keys.toggle_lock` defaults to `prefix+ctrl+g`, which its help
     overlay shows. The reference has no such key, so only the candidate's
     copy gets it.
     """
@@ -183,12 +183,12 @@ class Owned:
 class Core(Owned):
     def __init__(self, binary, config, out, cwd=None):
         super().__init__(binary, config, out, 'core', cwd)
-        self.env['HC_SESSION'] = self.session
+        self.env['BC_SESSION'] = self.session
         state = self.root / 's/herdr-core' / self.session
         state.mkdir(parents=True)
         (state / 'core.json').write_text(json.dumps({'id': 'host-a-scratch', 'name': 'host-a'}))
         self.endpoint = self.root / 'r/herdr-core' / (self.session + '.sock')
-        self.env['HC_SOCKET'] = str(self.endpoint)
+        self.env['BC_SOCKET'] = str(self.endpoint)
         (self.root / 'bin/hc').symlink_to(self.binary)
 
     def start(self):

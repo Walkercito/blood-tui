@@ -1,19 +1,19 @@
 # Runtime
 
-Start a local client with `hc-tui --session <name>`, or connect remotely with
-`hc-tui --remote <ssh-target> --session <name>`,
-`hc-tui --remote docker://[user@]<container> --session <name>`, or
-`hc-tui --remote ssh+docker://[ssh_user@]ssh_host[:port]/[container_user@]<container> --session <name>`. The remote
-machine (or container's default `PATH`) needs `hc`. SSH and `ssh+docker://` targets use normal SSH
+Start a local client with `blood-tui --session <name>`, or connect remotely with
+`blood-tui --remote <ssh-target> --session <name>`,
+`blood-tui --remote docker://[user@]<container> --session <name>`, or
+`blood-tui --remote ssh+docker://[ssh_user@]ssh_host[:port]/[container_user@]<container> --session <name>`. The remote
+machine (or container's default `PATH`) needs `bc`. SSH and `ssh+docker://` targets use normal SSH
 configuration; `docker://` targets spawn non-TTY `docker exec -i` via the user's
 local `docker` CLI and active Docker context (no direct Docker Engine
-socket/TCP access from `hc-tui`, and no shell wrapper), while `ssh+docker://` spawns `ssh` to run a single-layer `docker exec -i [-u <container_user>] <container> hc connect '--session=<session>'` on the remote host's POSIX login shell (scrubbing inherited local `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_TLS_VERIFY`, and `DOCKER_CERT_PATH` so `SendEnv` cannot forward them, while pinning the first valid `hello.core.id` across all streams and failing closed with a persistent UI drift notice if a differing `core.id` answers). hc-tui does not store
+socket/TCP access from `blood-tui`, and no shell wrapper), while `ssh+docker://` spawns `ssh` to run a single-layer `docker exec -i [-u <container_user>] <container> bc connect '--session=<session>'` on the remote host's POSIX login shell (scrubbing inherited local `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_TLS_VERIFY`, and `DOCKER_CERT_PATH` so `SendEnv` cannot forward them, while pinning the first valid `hello.core.id` across all streams and failing closed with a persistent UI drift notice if a differing `core.id` answers). blood-tui does not store
 credentials. At steady state `--remote` owns three child processes (`ssh` or
 `docker exec`) per target: a dedicated plain-mode
 `events.subscribe` stream (`Subscription`); one shared framed RPC `Client`
 (`shared_rpc`) multiplexing the watcher's refreshes (`doc.get`,
 `machine.list`, fallback `terminal.list`), layout and machine
-`operations::Store` mutations and background `herdr.seen` label writes —
+`operations::Store` mutations and background `blood.seen` label writes —
 lazy, single-flight, rebuilt once when the wire dies; and one shared framed
 `AttachConn` multiplexer carrying the active, observer and size-lease
 terminal byte channels — opening with the first attach, shared by concurrent
@@ -21,12 +21,12 @@ opens, rebuilt once if it dies and closed with its last attach. Short-lived
 `ssh` or `docker exec` children overlap transiently while a reconnect or a graceful close
 replaces a wire; before `shared_rpc` the same wiring ran up to five children
 because refreshes, actions and seen writes each held their own connection.
-For SSH and `ssh+docker://` targets, all of these streams opportunistically share one SSH login per target through hc-tui's own
-control socket (`$XDG_RUNTIME_DIR/hc-tui-ssh`, typically
-`/run/user/*/hc-tui-ssh`, created private, falling back to independent SSH connections when no usable short control directory is available): the OpenSSH control-master
+For SSH and `ssh+docker://` targets, all of these streams opportunistically share one SSH login per target through blood-tui's own
+control socket (`$XDG_RUNTIME_DIR/blood-tui-ssh`, typically
+`/run/user/*/blood-tui-ssh`, created private, falling back to independent SSH connections when no usable short control directory is available): the OpenSSH control-master
 daemon there persists for 10 minutes (`ControlPersist`) after the last
-stream ends — it belongs to OpenSSH, is reused by hc-tui's children, and is
-not itself an hc-tui child process. Local `docker://` targets have no shared login: each stream is its own `docker exec`.
+stream ends — it belongs to OpenSSH, is reused by blood-tui's children, and is
+not itself an blood-tui child process. Local `docker://` targets have no shared login: each stream is its own `docker exec`.
 
 The default prefix is Ctrl+B. `q` detaches, `w` opens workspace
 navigation, `b` toggles the sidebar and `?` opens searchable keybind help.
@@ -52,7 +52,7 @@ libghostty prunes scrollback at page granularity, so a small cap still
 retains at least two standard pages. Ten cached panes holding 5000 lines of
 150-column coloured output each measure about 59 MiB of RSS; the 32-entry
 off-tab LRU bounds the worst case. `[advanced] attach_history_lines` —
-hc-tui's own key, default 5000, `0` for none, clamped at 50000 — is the
+blood-tui's own key, default 5000, `0` for none, clamped at 50000 — is the
 scrollback a *cold* attach asks the core to replay; a size-lease attach
 always asks for none.
 
@@ -198,7 +198,7 @@ conflicts retry. An ambiguous creation/write is never automatically replayed.
 
 ## Inline images (kitty graphics)
 
-Inline kitty graphics are **auto-enabled by default**: when `[terminal] kitty_graphics` is unset, hc-tui shows the
+Inline kitty graphics are **auto-enabled by default**: when `[terminal] kitty_graphics` is unset, blood-tui shows the
 images a pane's program draws with the kitty graphics protocol (such as `kitten icat` or an agent that renders
 pictures) whenever the host terminal passes the startup capability probe, and silently falls back to text on
 unsupported hosts. Set `[terminal] kitty_graphics = false` to disable inline images even on a supporting host, or
@@ -211,10 +211,10 @@ How it works:
 - The pane's VT (libghostty-vt) parses and stores the images. With the setting off, the VT stores none and answers
   an image query as a terminal without image support, so programs fall back to text.
 - Unicode placeholder images (`U=1` plus `U+10EEEE` cells, which Claude Code uses for its thumbnails) become ordinary
-  placements: hc-tui reads the image id, row and column from the visible cells and places the matching part of the
+  placements: blood-tui reads the image id, row and column from the visible cells and places the matching part of the
   picture. They sit behind text and ordinary images (`z=-1`), as in Ghostty and kitty. The host terminal needs no
   placeholder support, and the placeholder glyphs are never sent to it.
-- Each frame, hc-tui reads the visible placements of every pane in the tiled layout, crops them to the pane's content area and
+- Each frame, blood-tui reads the visible placements of every pane in the tiled layout, crops them to the pane's content area and
   sends the host terminal the commands for what changed: an upload once per unique image (using `o=z` zlib compression
   when it shrinks payloads of 16 KiB or more), a placement when it moves or changes, and a placement delete when it
   scrolls out. Up to 16 off-screen images (64 MiB of decoded pixels) stay cached on the host so scrolling an image out
@@ -222,12 +222,12 @@ How it works:
   digest. A quiet screen sends nothing.
 - The commands ride inside the frame's synchronized-output block, after the final cursor position, wrapped in cursor
   save and restore. A full clear of the host screen, for example after a resize, frees every uploaded image and
-  sends them again, because some hosts keep stored images through a clear. When hc-tui exits, on an error or after a
+  sends them again, because some hosts keep stored images through a clear. When blood-tui exits, on an error or after a
   panic too, it frees them before it leaves the alternate screen, which does not free them.
 - The host terminal draws the pixels, so it must support kitty graphics (for example Ghostty and kitty). At startup
-  hc-tui probes for it: an APC `ESC_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA ESC\` goes out right before the primary device
+  blood-tui probes for it: an APC `ESC_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA ESC\` goes out right before the primary device
   attributes canary of the capability query. A supporting host answers `ESC_Gi=31;OK ESC\` before its DA reply.
-  Only after that positive reply does hc-tui emit any image commands; an unanswered or negative probe keeps every
+  Only after that positive reply does blood-tui emit any image commands; an unanswered or negative probe keeps every
   upload and placement off the host. The answer is accepted only inside that probe window, never as an APC arriving
   later. Under the automatic default, unsupported hosts degrade silently; when `terminal.kitty_graphics = true` is
   explicitly set and the probe says the host does not support graphics, a one-time notice says so. Host image ids
@@ -241,7 +241,7 @@ How it works:
 - Popups, floating panes, peeks and size leases never draw images, so their programs get the answer of a terminal
   without image support whatever the setting says.
 - A warm attach (switching back to a split whose VT stayed live) and the repaint an observer gets after a resize keep
-  the images the program still shows, shown or only uploaded: hc-tui rewrites the core's screen replay so it erases
+  the images the program still shows, shown or only uploaded: blood-tui rewrites the core's screen replay so it erases
   without deleting them. A VT already on the alternate screen does not enter it again, which keeps mode 1049 set.
   When the replay resets the screen modes first (leave the alternate screen, repaint the primary one, enter the
   alternate screen again), that VT switches with `?47l`/`?47h` instead, resetting the pen and erasing the text but
@@ -266,7 +266,7 @@ Limits of this first version:
   gets an error reply. The client never reads a file a pane program names. Panes of a remote machine show images the
   same way: the picture travels in the pane's output stream and your own terminal draws it.
 - **No images inside popups.** A program running in a popup, peek or floating pane terminal never shows images at all:
-  hc-tui composes popup terminals as cells only and collects placements only from the tiled panes. herdr 0.9.5 renders
+  blood-tui composes popup terminals as cells only and collects placements only from the tiled panes. herdr 0.9.5 renders
   them through its `SurfaceGraphicsTarget::Popup` overlay channel; that is not implemented here.
 - **Unicode placeholders snap to cells.** Each edge of an image fitted into its placeholder grid moves to the nearest
   cell edge, so the picture can stretch by up to half a cell per edge. An image too thin to reach two cell edges gets
@@ -280,15 +280,15 @@ Limits of this first version:
   draws on its own.
 - **Memory.** Each pane's VT keeps up to 64 MiB of image data per screen (the primary and the alternate screen count
   separately), and a decoded PNG may not exceed 64 MiB. The limit does not cap the transient buffers: a chunked
-  upload while it arrives (up to 16 MiB per command) and the base64 text hc-tui builds when it sends an image to the
+  upload while it arrives (up to 16 MiB per command) and the base64 text blood-tui builds when it sends an image to the
   host. Cached observers keep their images too.
-- **Sizes.** hc-tui always sends a placement with a size in whole cells (`c`, `r`), so an image smaller than one cell
+- **Sizes.** blood-tui always sends a placement with a size in whole cells (`c`, `r`), so an image smaller than one cell
   grows to a cell. A placement cropped at the top is cut by whole cell rows, which ignores a pixel height that is not
   a multiple of the cell height and the placement's `Y` offset. herdr 0.9.5 does the same.
 - **Same-id placements.** The VT reports a program's anonymous and explicit placements of one image through one id
-  space. hc-tui tells apart the ones that collide by their position; one that moves past a same-id sibling is placed
+  space. blood-tui tells apart the ones that collide by their position; one that moves past a same-id sibling is placed
   again once.
-- **Equal `z`.** libghostty yields placements in hash order of their image ids. hc-tui gives host ids in that order,
+- **Equal `z`.** libghostty yields placements in hash order of their image ids. blood-tui gives host ids in that order,
   so two overlapping placements with the same `z` can stack differently from the program's own image ids.
 - **In-flight upload size.** libghostty-vt exposes no limit for the chunks of one upload while they accumulate, nor for
   the number of placements. The 64 MiB limit applies once an image is stored.
@@ -296,15 +296,15 @@ Limits of this first version:
 
 ## Diagnostics snapshot
 
-Set `HC_TUI_DIAG=<path>` when starting the client to make it explain itself.
+Set `BLOOD_TUI_DIAG=<path>` when starting the client to make it explain itself.
 Then `kill -USR1 <pid>` writes one JSON snapshot to `<path>`, and a run that
 returns (detach, input closing or an error) writes a final snapshot before
 exiting. Unset, the client installs no signal handler and touches no file.
 
 ```sh
-HC_TUI_DIAG=/tmp/hc-tui-diag.json hc-tui --remote host-a
-kill -USR1 "$(pgrep -f 'hc-tui --remote host-a')"
-cat /tmp/hc-tui-diag.json
+BLOOD_TUI_DIAG=/tmp/blood-tui-diag.json blood-tui --remote host-a
+kill -USR1 "$(pgrep -f 'blood-tui --remote host-a')"
+cat /tmp/blood-tui-diag.json
 ```
 
 A snapshot is written to a temporary file beside `<path>` with mode 0600 and

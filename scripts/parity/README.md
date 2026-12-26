@@ -10,10 +10,10 @@ official herdr 0.9.5 only as `docs/parity.md` lists.
 Build the candidate and shared native cell decoder:
 
 ```sh
-cargo build -p hc-tui --bin hc-tui --example parity_cells
+cargo build -p blood-tui --bin blood-tui --example parity_cells
 python3 scripts/parity/run.py \
   --hc /path/to/pinned/hc \
-  --hc-tui target/debug/hc-tui \
+  --blood-tui target/debug/blood-tui \
   --decoder target/debug/examples/parity_cells \
   --reference-manifest /path/to/reference-build.json \
   --config /path/to/herdr/config.toml \
@@ -21,7 +21,7 @@ python3 scripts/parity/run.py \
 python3 scripts/parity/vectors.py \
   --hc /path/to/pinned/hc \
   --decoder target/debug/examples/parity_cells \
-  --hc-tui target/debug/hc-tui \
+  --blood-tui target/debug/blood-tui \
   --config /path/to/herdr/config.toml \
   --reference-manifest /path/to/reference-build.json \
   --out /path/outside/repository/input-run
@@ -50,14 +50,14 @@ initial pane.
 
 The original configuration is read-only and hash-checked after teardown.
 Only its private copies disable update checks and sound. Each environment
-sets `HERDR_DISABLE_SOUND=1` and an owned `TMPDIR`. Startup/connection
+sets `BLOOD_TUI_DISABLE_SOUND=1` and an owned `TMPDIR`. Startup/connection
 tables, automatic status commands and custom command bindings are rejected,
 except the specifically audited inert Alt+F binding, which scripts never
 send. Command text is never printed or executed. The mouse byte fixtures additionally set only
 their recorded neutral mouse modifier/scroll settings on the private copy.
 
 The candidate's private copy additionally pins the audited popup binding to a
-one-shot popup (`persistent = false`): hc-tui's documented choice treats a
+one-shot popup (`persistent = false`): blood-tui's documented choice treats a
 `type = "popup"` binding that only starts a shell as its per-tab persistent
 float, while the reference always runs a one-shot popup. The key goes into the
 candidate's copy only, because herdr reports an unknown key as a config
@@ -79,7 +79,7 @@ host-mode resets and retained-title parity, as well as termios restoration.
 
 ## Known differences
 
-Documented hc-tui additions cannot be produced by the pinned reference.
+Documented blood-tui additions cannot be produced by the pinned reference.
 `checks.py` excuses them by **exact cell and exact content** (or, for the
 cursor, an identical position and visibility), never by a count or a column
 tolerance, and records them per checkpoint under `known_differences` with
@@ -99,7 +99,7 @@ their reason:
   is identical;
 - the cursor shape and blink on `pane-exit` and `pane-closed`: the reference's
   core keeps reporting the closed Alt+P shell's last shape for the visible
-  pane, while hc-tui shows that pane's own shape. Position and visibility must
+  pane, while blood-tui shows that pane's own shape. Position and visibility must
   match exactly and nothing else about the cursor may differ.
 
 Every other difference — any other column of row 0, any text change outside an
@@ -172,13 +172,13 @@ is not an adequate readiness condition. The input runner requires the same
 `--scenario layout` exercises M3a against the same owned-session and binary
 provenance checks. It reads an immutable foreign structure fixture, splits
 right/down, focuses/swaps/resizes/zooms panes, opens rename/new-tab/close dialogs,
-drags tabs and split seams, checks lock passthrough, and runs two hc-tui
+drags tabs and split seams, checks lock passthrough, and runs two blood-tui
 processes against one scratch core. The two real clients must commit both
 concurrent rename intentions and reach identical cells. Fake-core tests force
 the CAS conflict interleaving deterministically.
 
 Child programs report actual PTY sizes. Mutation readiness requires a newer
-hc-tui document and changed reference layout/tab state; sizes are checked
+blood-tui document and changed reference layout/tab state; sizes are checked
 before and after screen capture. Every UI-only step checks exact unchanged
 program input, while the locked prefix step expects exactly its sent bytes.
 A program sets a bar cursor, OSC 12 and OSC 4 once, then a cached return is
@@ -201,7 +201,7 @@ The native decoder also records any emitted host cursor-color override. Pinned
 cached-switch captures report no override on either side; retained program OSC12
 is still unit-only evidence, not established by that absence match.
 
-`ownership.py` accepts the same hc/hc-tui/config/decoder/out arguments. It creates
+`ownership.py` accepts the same hc/blood-tui/config/decoder/out arguments. It creates
 one scratch core, an owned Unix proxy for the desktop and a separate40x20
 non-observe hc attach as the phone. It cuts only proxy transports, requires
 successful live resumed reattachments and fresh observer output, checks the

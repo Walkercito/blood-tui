@@ -92,7 +92,7 @@ def run(args, size, binary):
                          'content': {'terminal': p.terminal}}})
         foreign = {'spaces': [{'id': 'work', 'name': 'work', 'folder': str(core.cwd), 'tabs': tabs}]}
         core.rpc('doc.set', {'name': 'herdr-app', 'version': 0, 'value': foreign})
-        core.rpc('doc.set', {'name': 'hc-tui', 'version': 0,
+        core.rpc('doc.set', {'name': 'blood-tui', 'version': 0,
                             'value': {'schema': 1, 'focus': programs['core'][2].terminal}})
         launch(reference, binary, size)
         reference.ready()
@@ -116,7 +116,7 @@ def run(args, size, binary):
                           '--agent', 'fixture', '--applies-to-source', 'fixture',
                           '--title', 'task-' + name, '--seq', '1')
             programs['reference'].append(p)
-        launch(core, args.hc_tui, size)
+        launch(core, args.blood_tui, size)
         serial = 0
 
         def send(data):

@@ -117,7 +117,7 @@ class SoundSafety(unittest.TestCase):
             config = root / 'original.toml'
             config.write_text('onboarding=false\n')
             env = scratch_environment(root)
-            self.assertEqual(env['HERDR_DISABLE_SOUND'], '1')
+            self.assertEqual(env['BLOOD_TUI_DISABLE_SOUND'], '1')
             self.assertTrue(Path(env['TMPDIR']).is_relative_to(root))
             copy_config(config, env)
             copied = tomllib.loads((Path(env['XDG_CONFIG_HOME'])/'herdr/config.toml').read_text())

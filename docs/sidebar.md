@@ -8,7 +8,7 @@ are still in progress.
 
 ## Reported status
 
-Core is the authority for status. hc-tui does not infer it from screen text,
+Core is the authority for status. blood-tui does not infer it from screen text,
 program arguments or foreground process names. It reads:
 
 - `status`, the root OSC 7501 record;
@@ -24,9 +24,9 @@ The winning record supplies the agent's application and reported title.
 Unknown words and extension fields remain in the protocol inventory. The
 renderer consumes herdr's status vocabulary, with the exact mapping recorded
 in [parity](parity.md#status-vocabulary). Record names, `source` extensions,
-progress and blocked-kind fields do not add hc-tui-specific badges.
+progress and blocked-kind fields do not add blood-tui-specific badges.
 
-hc-tui only: the `status_message` token. Rows of `[ui.sidebar.agents]`
+blood-tui only: the `status_message` token. Rows of `[ui.sidebar.agents]`
 (`rows` and `rows_by_agent`) accept `status_message`, the agent's reported
 status message (`msg`), for example `2 shells still running`, or the task
 title while Claude Code works. It comes from the record the row shows, else
@@ -40,7 +40,7 @@ the token draw as before.
 rows = [["state_icon", "workspace"], ["agent", { token = "status_message", dim = true }]]
 ```
 
-The message is program output, so hc-tui reduces it to one line of plain text
+The message is program output, so blood-tui reduces it to one line of plain text
 before any row sees it. It keeps the first line with a visible character,
 not all lines joined: the message is a headline, and joining would let later
 lines (a stack trace, a pasted block) pass as part of it. It drops escape
@@ -53,7 +53,7 @@ accent, counts as empty, so the root message shows instead. Accents on
 visible letters stay. Only the first 4 KiB of a message is read, in one
 pass, so a long or hostile message costs a fixed amount of work.
 
-hc-tui only: default agent rows include `status_message` after the app name,
+blood-tui only: default agent rows include `status_message` after the app name,
 making the second line read `claude-code · 2 shells still running`, the same
 as writing `rows = [["state_icon", "machine", "workspace", "tab"], ["agent",
 "status_message"]]`. How it combines with other settings:
@@ -180,12 +180,12 @@ back to its folder space instead.
 
 ## Spaces, tabs and titles
 
-M2 groups terminals by `herdr.space`, falling back to endpoint plus full cwd.
+M2 groups terminals by `blood.space`, falling back to endpoint plus full cwd.
 Only the cwd basename is displayed. Identical basenames with different paths
-remain different spaces. Within a space, `herdr.tab` identifies a tab; an
+remain different spaces. Within a space, `blood.tab` identifies a tab; an
 unlabelled tab is distinct from an explicitly labelled `default` tab and
 displays its numeric position. Creation order and terminal-number tie breaks
-provide stable ordering. M3 adds the herdr-app document reader and shared
+provide stable ordering. M3 adds the blood-app document reader and shared
 layout state.
 
 Dragging a workspace row in the expanded sidebar reorders the workspaces of
@@ -214,7 +214,7 @@ text helpers.
 
 Titles remain distinct data:
 
-- `labels["herdr.title"]`: the manual pane label;
+- `labels["blood.title"]`: the manual pane label;
 - the winning status record's `title`: the reported agent title;
 - terminal `title`: the program's OSC title;
 - terminal `name`: the core terminal's optional name.
@@ -226,8 +226,8 @@ labels.
 ## Workspace branch without repository facts
 
 A core that advertises `repository_facts` (the fork) supplies each workspace's
-branch, and hc-tui shows it as the core reports it ([parity](parity.md)). On a
-core that does not (official `hc`), hc-tui asks Git itself, the way the Herdr
+branch, and blood-tui shows it as the core reports it ([parity](parity.md)). On a
+core that does not (official `bc`), blood-tui asks Git itself, the way the Herdr
 app does, so the same session shows the same branch on every client:
 
 - **The folder:** the terminal's `foreground.cwd`, else its `cwd`.
@@ -296,21 +296,21 @@ app does, so the same session shows the same branch on every client:
   ~5 s bound never delays another machine's branch. The worker connects only when there is
   a terminal to ask about.
 
-hc-tui derives branch, ahead/behind counts and linked-worktree grouping from
+blood-tui derives branch, ahead/behind counts and linked-worktree grouping from
 the answer (while the folder label still comes from core facts only). When a
 repository has both a main checkout and at least one linked worktree open on
-the same endpoint (from `repository_facts` on fork `hc` or `branch_probe` on
-official `hc`), linked worktrees nest under the main checkout with `├`/`└`
+the same endpoint (from `repository_facts` on fork `bc` or `branch_probe` on
+official `bc`), linked worktrees nest under the main checkout with `├`/`└`
 tree connectors, `Collapse`/`Expand` toggles, and collapsed parent status
-aggregation, matching `herdr-app`.
+aggregation, matching `blood-app`.
 
 ## Attention, seen state and order
 
 Herdr's display priority is `Blocked > Done > Working > Idle > Unknown`;
-hc-tui inserts the Waiting overlay between Working and Idle (it never
+blood-tui inserts the Waiting overlay between Working and Idle (it never
 outranks real work, even where it stands in for a reported `working`). Workspace and tab aggregates use that priority. The
 default agent sort is
-`priority` (an hc-tui difference from herdr, whose configured default is
+`priority` (an blood-tui difference from herdr, whose configured default is
 space order); an explicit `agent_panel_sort = "spaces"` keeps space order.
 When sorted by space with no active view filter, each space's run of agents
 is headed with the space's name, as the herdr app's grouped list does. With
@@ -325,7 +325,7 @@ The priority sort uses the activity chronology and deterministic receipt
 rule below. Chrome choices the user makes by hand — the sort toggle,
 sidebar width, section split, collapse state, machine-section collapses,
 workspace group collapses and folded agent-panel spaces — persist per endpoint under
-`$XDG_STATE_HOME/hc-tui/client-shell/` and win over config at the next
+`$XDG_STATE_HOME/blood-tui/client-shell/` and win over config at the next
 start, as herdr does.
 
 Completion comes only from a present root or named record's non-null
@@ -383,7 +383,7 @@ where the user scrolled it until the next focus change.
 
 Sidebar widths, collapse behavior, mobile header, tab bar, pane gutters and
 borders use the reference configuration and geometry. Narrow terminals do
-not introduce a separate hc-tui status-line format. Divider dragging updates
+not introduce a separate blood-tui status-line format. Divider dragging updates
 both drawing and the size allocated to the attached program.
 
 ### Active machine banner and placeholder
@@ -416,7 +416,7 @@ Only a remote machine can show either; the local machine never does.
 
 ## Machine states
 
-hc-tui only: a remote machine row's badge and the
+blood-tui only: a remote machine row's badge and the
 [machines popup](keys.md#machines) say more than the reference endpoint states.
 
 | Remote machine | Sidebar badge | Machines popup |
@@ -436,7 +436,7 @@ popup, or **Log in** in the [machine menu](#machine-menu), runs the login.
 
 ## Machine menu
 
-A right-click on a machine row opens the hc-tui machine menu (the reference
+A right-click on a machine row opens the blood-tui machine menu (the reference
 has none; see [parity](parity.md#known-differences)). A connected machine —
 `Local` always counts as one — offers **New workspace**, which creates a
 workspace on that machine the way the `new workspace` action does on the
@@ -447,11 +447,11 @@ which would do nothing; a disconnected machine keeps it and cannot create a
 workspace. `Rename machine` and `Remove machine` stay on every remote row,
 and `Local` keeps `Add machine`.
 
-hc-tui only: a remote machine that is not online also offers **Log in**,
-unless it was added with `--via` (**Connect** covers those) or hc-tui's own
+blood-tui only: a remote machine that is not online also offers **Log in**,
+unless it was added with `--via` (**Connect** covers those) or blood-tui's own
 link to the core is down. It does what `Enter` does on that machine in the
 [machines popup](keys.md#machines), without opening the popup: it runs the
-login in a popup terminal, and `hc machine login` connects the machine. A
+login in a popup terminal, and `bc machine login` connects the machine. A
 successful login closes the terminal and puts you back where you were; a failed
 one stays open until you press `Enter`.
 
@@ -468,7 +468,7 @@ Helper folding and pinned agents are built-in sidebar behavior, while idle foldi
 - **Worker helper folding** (active when `agent_panel_sort = "spaces"` and no view filter is set): parents with nested descendants start folded. Non-`Blocked` descendants collapse into a clickable `▸ +N helper` / `▸ +N helpers` summary row, while `Blocked` descendants peek through with coherent tree connectors. When all helpers are `Blocked`, the summary row is omitted and a right-aligned `▸` chevron appears on the parent's first row; expanded parents keep a `▾` chevron. Clicking the summary row or chevron toggles expansion without activating the parent row, clicking elsewhere on the parent row activates it normally, and per-endpoint overrides persist in chrome preferences (`expanded_agent_helpers` and `remote_expanded_agent_helpers`). Newly spawned non-`Blocked` helpers stay folded under an already folded parent.
 - **`fold_idle_agents`** (default `false`; active when no view filter is set, in both `spaces` and `priority` modes): partitions `Idle` agents into a trailing `▸ idle N` / `▾ idle N` group, omitted when `N == 0`. In `spaces` sort, partitioning happens at the depth-0 subtree boundary so an idle parent with a non-`Idle` descendant stays in the active list; space headers with no remaining active entries are suppressed. Manual toggles persist in `agent_idle_group_expanded`.
 - **Pinned agents** (active when no view filter is set in single- and multi-endpoint expanded panels): moves pinned agents to a collapsible `▾ pinned N` / `▸ pinned N` group at the top of the agents panel (omitted when `N == 0` or only stale IDs exist, defaulting expanded unless manually toggled in `agent_pinned_group_expanded`). Pinning takes precedence over `fold_idle_agents` so pinned all-`Idle` subtrees stay in `pinned`. In `spaces` sort, pinning or unpinning a nested child resolves to its enclosing depth-0 subtree root and moves the full subtree together while preserving helper folding peek-through and coherent connectors; in `priority` sort, rows pin individually. Per-endpoint pins persist in `pinned_agents` and `remote_pinned_agents`. Toggle via header click, agent right-click (**Pin agent** / **Unpin agent**), footer `menu` (`pin agent` / `unpin agent` and `toggle pinned agents`), or `[keys]` actions `toggle_pin_agent` / `toggle_pinned_agents`.
-- **`workspace_tab_rows`** (hc-tui only, default `false`): adds child rows under each workspace in the `spaces` and `machines` trees, after the workspace's own rows (and its branch line). A workspace with two or more tabs, or a tab holding two or more visible agents lists every tab on its own row with the tab's status icon, and under a tab with two or more visible agents one row per agent with that agent's status, named by its pane name, else its title, else its app name, else its pane id, so agents of one app are told apart by their titles. Hidden worker popups get no row but still count in their tab's status; a tab with no agent shows `·`. The workspace's active tab is bold. In the workspace you are in, the focus background moves from the workspace row to the child row of the focused place: the focused pane's agent row when its tab lists agents, else the active tab's row, as wide as the workspace highlight; the workspace row keeps its bold name. A workspace without child rows, or whose focused row was cut off, keeps the background on its own row, and other workspaces' active tabs stay bold without one. Rows use `├` / `└` connectors and nest one level deeper under worktree children. A workspace with linked worktrees listed below it draws a `│` rail beside its own rows, so the worktrees read as its siblings, not as tabs. Rows dim with their workspace on a machine that is not online. A collapsed worktree group lists the parent's own tabs, plus those of its focused child, and a collapsed machine shows none. The rows add to their workspace's height, so the list scrolls when they do not all fit; when one workspace's rows would not fit the sidebar on their own (in the `machines` tree, with their machine's heading above them), they end with a `+N more` row. Clicking a tab row focuses that tab, an agent row its pane, and `+N more` the workspace, on local and remote machines. It applies only to the expanded sidebar, not to `compact_sidebar`, the collapsed strip or `"rail"`, or the mobile layout.
+- **`workspace_tab_rows`** (blood-tui only, default `false`): adds child rows under each workspace in the `spaces` and `machines` trees, after the workspace's own rows (and its branch line). A workspace with two or more tabs, or a tab holding two or more visible agents lists every tab on its own row with the tab's status icon, and under a tab with two or more visible agents one row per agent with that agent's status, named by its pane name, else its title, else its app name, else its pane id, so agents of one app are told apart by their titles. Hidden worker popups get no row but still count in their tab's status; a tab with no agent shows `·`. The workspace's active tab is bold. In the workspace you are in, the focus background moves from the workspace row to the child row of the focused place: the focused pane's agent row when its tab lists agents, else the active tab's row, as wide as the workspace highlight; the workspace row keeps its bold name. A workspace without child rows, or whose focused row was cut off, keeps the background on its own row, and other workspaces' active tabs stay bold without one. Rows use `├` / `└` connectors and nest one level deeper under worktree children. A workspace with linked worktrees listed below it draws a `│` rail beside its own rows, so the worktrees read as its siblings, not as tabs. Rows dim with their workspace on a machine that is not online. A collapsed worktree group lists the parent's own tabs, plus those of its focused child, and a collapsed machine shows none. The rows add to their workspace's height, so the list scrolls when they do not all fit; when one workspace's rows would not fit the sidebar on their own (in the `machines` tree, with their machine's heading above them), they end with a `+N more` row. Clicking a tab row focuses that tab, an agent row its pane, and `+N more` the workspace, on local and remote machines. It applies only to the expanded sidebar, not to `compact_sidebar`, the collapsed strip or `"rail"`, or the mobile layout.
 - **Reveal without render-time mutation:** rendering indicates focus inside a folded subtree, collapsed `pinned` header, or collapsed `idle` group without modifying saved preferences. Explicit keyboard navigation (`NextAgent`, `PreviousAgent`, `FocusAgent`) unfolds the `pinned` group, `idle` group, and non-urgent (`!Blocked && !Error`) helper ancestors as needed without spuriously expanding `idle` or a collapsed source space for pinned targets, while navigating to a peeking `Blocked`/`Error` helper leaves non-urgent siblings folded.
 
 ## Compact sidebar
@@ -479,7 +479,7 @@ Opt-in settings under `[ui]` enable the high-density desktop sidebar layout and 
   - **Header and footer:** the top `spaces` / `machines` heading includes `+` (left of `«` when the search bar is hidden, flush right otherwise) and omits the running version string. The bottom footer displays the active machine on the left (`Local` in single-endpoint mode) and `menu` on the right, prefixed by a `● ` indicator when an update or restart is ready.
   - **Single-line space rows:** indented worktree children render with `└` / `├` connectors and strip an automatic leading `worktree/` prefix when no custom space label is set; branch labels align right and drop on auto-labeled worktrees or narrow sidebars so space names keep priority, and parent groups place their `▸` / `▾` toggle chevron immediately left of the status dot.
   - **Agents divider, header, and counts:** a full-width rule separates `spaces` from `agents` with `agents {N}` (or `{filter} {N}` when filtered) on the left and `{M} blocked` on the right whenever `M > 0` and width permits. `N` and `M` count all agents in the rendered panel scope, including folded helpers, idle agents, and pinned rows; clicking `agents {N}` toggles the sort mode when unfiltered.
-  - **Single-line agent rows and client-observed status age:** ordinary rows show the bold space label, optional ` · <tab>` (when a space has multiple tabs or a custom tab label), and ` · <machine>` when multiple endpoints are ungrouped; hidden worker popups show tree connectors and the worker name. On `hc v0.1.23+`, root terminal `status_ms` hydrates initial attach, core reconnect, and updated server timestamps (`<1m`, `{m}m`, `{h}h`, `{d}d`) left of the status dot or helper chevron, clamping forward remote clock skew up to 60 s to `<1m`, omitting ages when skew exceeds 60 s, age exceeds monotonic uptime, or status is `Unknown`, and leaving named sub-agent rows without inherited root timestamps; when `status_ms` is absent or unchanged across a transition (pre-`v0.1.23` cores, completion acknowledgement, or client-side overlays), client-side monotonic tracking stamps transitions observed after attachment with no idle minute rollover timer, keeping `compact_sidebar = false` unchanged and composing with helper folding, `fold_idle_agents`, and pinned agents.
+  - **Single-line agent rows and client-observed status age:** ordinary rows show the bold space label, optional ` · <tab>` (when a space has multiple tabs or a custom tab label), and ` · <machine>` when multiple endpoints are ungrouped; hidden worker popups show tree connectors and the worker name. On `bc v0.1.23+`, root terminal `status_ms` hydrates initial attach, core reconnect, and updated server timestamps (`<1m`, `{m}m`, `{h}h`, `{d}d`) left of the status dot or helper chevron, clamping forward remote clock skew up to 60 s to `<1m`, omitting ages when skew exceeds 60 s, age exceeds monotonic uptime, or status is `Unknown`, and leaving named sub-agent rows without inherited root timestamps; when `status_ms` is absent or unchanged across a transition (pre-`v0.1.23` cores, completion acknowledgement, or client-side overlays), client-side monotonic tracking stamps transitions observed after attachment with no idle minute rollover timer, keeping `compact_sidebar = false` unchanged and composing with helper folding, `fold_idle_agents`, and pinned agents.
 - **`sidebar_search_bar`** (defaults to `false`, active only when `compact_sidebar = true`): prepends a 1-row `/ Search` bar at the top of the compact sidebar alongside the collapse `«` button. When `[keys] goto` is bound and fits cleanly without overlapping `/ Search` or `«`, its key label renders right-aligned inside the bar; left-clicking the search bar opens the jump overlay directly (including through an open worker popup).
 - **`space_identity_marks`** (`"none"`, `"color"`, or `"letter"`, defaults to `"none"`, active in expanded sidebars only when `compact_sidebar = true`; folded `"rail"` always uses marks, mapping `"none"` to `"letter"`): prepends a 1-cell space-identity mark plus 1-space separator to top-level single-line workspace rows and top-level or flat agent rows across `spaces`, `pinned`, `agents`, `idle`, and multi-endpoint panels (using deterministic 64-bit FNV-1a hashing over the trimmed lowercase label or fallback `workspace_id` across six non-red theme accents (`teal`, `blue`, `mauve`, `peach`, `green`, `yellow`)). Linked worktree children, nested worker helpers, `▸ +N helper(s)` summary rows, endpoint/space/section headers, non-compact expanded sidebars, and mobile items omit marks. `"color"` draws a `▪` accent square preserving row selection/drag/focus backgrounds; `"letter"` draws a bold 1-cell uppercase glyph chip (`A`–`Z`, `0`–`9`, any single-character uppercase expansion with display width 1, or `?` fallback) inverted on the mark fill (or `REVERSED` on `Color::Reset` in `terminal` / low-contrast palettes); both `"color"` and `"letter"` marks dim to `overlay0` with `DIM` on stale unreachable endpoints. Narrow rows drop marks when fewer than 3 content columns remain and drop elapsed age when fewer than 4 columns remain after the mark, always keeping chevrons and the flush-right status dot intact; unrecognized config values record a `[ui]` diagnostic without aborting startup.
 

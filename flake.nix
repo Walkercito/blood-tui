@@ -1,5 +1,5 @@
 {
-  description = "Terminal UI for herdr-core";
+  description = "Terminal UI for blood-core";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -25,11 +25,11 @@
     in
     {
       packages = forAllSystems (system: rec {
-        hc-tui = nixpkgs.legacyPackages.${system}.callPackage ./nix/package.nix {
+        blood-tui = nixpkgs.legacyPackages.${system}.callPackage ./nix/package.nix {
           src = self;
           inherit ghostty;
         };
-        default = hc-tui;
+        default = blood-tui;
       });
     };
 }

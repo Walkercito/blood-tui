@@ -4,29 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="VMh0BKvKyFv7e93j7x_5_znAgOtc02duDVnZamyynHg">
-  <title>hc-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on herdr-core (hc)</title>
-  <meta name="description" content="An unofficial terminal UI for herdr-core (hc) and coding agents like Claude Code, Codex, Gemini, Cursor, Devin, and OpenCode: zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics with overlay cropping, Git worktrees, Docker, and SSH.">
+  <title>blood-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on blood-core (bc)</title>
+  <meta name="description" content="An unofficial terminal UI for blood-core (bc) and coding agents like Claude Code, Codex, Gemini, Cursor, Devin, and OpenCode: zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics with overlay cropping, Git worktrees, Docker, and SSH.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b0c14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
-  <link rel="canonical" href="https://followcat.github.io/hc-tui/">
+  <link rel="canonical" href="https://Walkercito.github.io/blood-tui/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://followcat.github.io/hc-tui/">
-  <meta property="og:title" content="hc-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on herdr-core (hc)">
-  <meta property="og:description" content="An unofficial terminal UI for herdr-core (hc) built for coding agents: zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics, Git worktrees, Docker, and SSH.">
-  <meta property="og:image" content="https://followcat.github.io/hc-tui/images/hc-tui.png">
+  <meta property="og:url" content="https://Walkercito.github.io/blood-tui/">
+  <meta property="og:title" content="blood-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on blood-core (bc)">
+  <meta property="og:description" content="An unofficial terminal UI for blood-core (bc) built for coding agents: zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics, Git worktrees, Docker, and SSH.">
+  <meta property="og:image" content="https://Walkercito.github.io/blood-tui/images/blood-tui.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
-  <meta property="og:image:alt" content="hc-tui showing a sidebar of spaces and agents alongside three terminal panes">
+  <meta property="og:image:alt" content="blood-tui showing a sidebar of spaces and agents alongside three terminal panes">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="hc-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on herdr-core (hc)">
-  <meta name="twitter:description" content="An unofficial terminal UI for herdr-core (hc) for coding agents — zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics, Git worktrees, Docker, and SSH.">
-  <meta name="twitter:image" content="https://followcat.github.io/hc-tui/images/hc-tui.png">
+  <meta name="twitter:title" content="blood-tui — Unofficial Terminal UI for Claude Code, Codex &amp; Coding Agents on blood-core (bc)">
+  <meta name="twitter:description" content="An unofficial terminal UI for blood-core (bc) for coding agents — zero-config multi-client sessions, clickable code/image/audio/HTML Quick Preview, inline Kitty graphics, Git worktrees, Docker, and SSH.">
+  <meta name="twitter:image" content="https://Walkercito.github.io/blood-tui/images/blood-tui.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181825'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%2345475a' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='8' r='2' fill='%23f9e2af'/%3E%3Ccircle cx='6' cy='15' r='2' fill='%23f38ba8'/%3E%3Ccircle cx='6' cy='22' r='2' fill='none' stroke='%23a6e3a1' stroke-width='1.5'/%3E%3Crect x='11' y='5' width='9' height='3' rx='1' fill='%2389b4fa'/%3E%3Crect x='11' y='10' width='17' height='17' rx='2' fill='%231e1e2e' stroke='%2389b4fa' stroke-width='1.5'/%3E%3C/svg%3E">
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('hc-tui-theme');
+        var t = localStorage.getItem('blood-tui-theme');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
@@ -49,9 +49,9 @@
             <rect x="11" y="5.5" width="9" height="3" rx="1.2" fill="#89b4fa"/>
             <rect x="11" y="10.5" width="16.5" height="16" rx="2.2" fill="#1e1e2e" stroke="#89b4fa" stroke-width="1.4"/>
           </svg>
-          <span>hc-tui</span>
+          <span>blood-tui</span>
         </a>
-        <a class="version-pill" href="https://github.com/followcat/hc-tui/releases/tag/v0.1.59">v0.1.59</a>
+        <a class="version-pill" href="https://github.com/Walkercito/blood-tui/releases/tag/v0.1.59">v0.1.59</a>
       </div>
 
       <div class="topbar-right">
@@ -70,7 +70,7 @@
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
           </button>
-          <a class="gh-btn" href="https://github.com/followcat/hc-tui">
+          <a class="gh-btn" href="https://github.com/Walkercito/blood-tui">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             <span>GitHub</span>
           </a>
@@ -92,48 +92,48 @@
               <span class="dot dot--waiting"></span>
               <span class="dot dot--idle"></span>
             </span>
-            <span>Unofficial Terminal UI · herdr-core (hc) · Apache-2.0</span>
+            <span>Unofficial Terminal UI · blood-core (bc) · Apache-2.0</span>
           </div>
 
           <h1>Command your coding agents from <span class="gradient-text">any terminal</span>.</h1>
 
           <p class="hero-lead">
-            A single-binary terminal UI for <a href="https://github.com/herdrdev/herdr-core">herdr-core</a>
-            <span class="nowrap">(<code>hc</code>)</span> built for Claude Code, Codex, Gemini, Cursor, Devin,
+            A single-binary terminal UI for <a href="https://github.com/Walkercito/blood-core">blood-core</a>
+            <span class="nowrap">(<code>bc</code>)</span> built for Claude Code, Codex, Gemini, Cursor, Devin,
             OpenCode, GitHub Copilot, Cline, and Antigravity — locally, inside Docker containers, headless, or over
-            plain SSH. Works out of the box with zero configuration while <code>hc</code> stays the status authority
-            (OSC 7501 on official <code>hc</code>, plus screen-read status on the
-            <a href="https://github.com/followcat/herdr-core">followcat/herdr-core</a> fork).
+            plain SSH. Works out of the box with zero configuration while <code>bc</code> stays the status authority
+            (OSC 7501 on official <code>bc</code>, plus screen-read status on the
+            <a href="https://github.com/Walkercito/blood-core">Walkercito/blood-core</a> fork).
           </p>
 
           <div class="hero-install">
             <div class="cmd-panel">
               <div class="cmd-tabs" role="tablist" aria-label="Quick command presets">
                 <button class="cmd-tab" type="button" role="tab" aria-selected="true"
-                  data-cmd="curl -fsSL https://followcat.github.io/hc-tui/install.sh | sh"
+                  data-cmd="curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh"
                   data-note="Installs to ~/.local/bin without sudo, verified against sha256sums.txt.">curl</button>
                 <button class="cmd-tab" type="button" role="tab" aria-selected="false"
-                  data-cmd="mise use -g github:followcat/hc-tui"
-                  data-note="Installs from GitHub releases via mise. Use the curl script if hc is not installed yet.">mise</button>
+                  data-cmd="mise use -g github:Walkercito/blood-tui"
+                  data-note="Installs from GitHub releases via mise. Use the curl script if bc is not installed yet.">mise</button>
                 <button class="cmd-tab" type="button" role="tab" aria-selected="false"
-                  data-cmd="hc-tui --upgrade"
-                  data-note="Upgrades the running install in place (or press Ctrl+B u inside hc-tui).">upgrade</button>
+                  data-cmd="blood-tui --upgrade"
+                  data-note="Upgrades the running install in place (or press Ctrl+B u inside blood-tui).">upgrade</button>
                 <button class="cmd-tab" type="button" role="tab" aria-selected="false"
-                  data-cmd="hc-tui --skill"
+                  data-cmd="blood-tui --skill"
                   data-note="Prints the coding-agent manual describing your workspaces, panes, and status markers.">--skill</button>
               </div>
               <div class="cmd-box">
                 <div class="cmd-scroll">
                   <span class="cmd-prompt" aria-hidden="true">$</span>
-                  <pre><code id="hero-cmd">curl -fsSL https://followcat.github.io/hc-tui/install.sh | sh</code></pre>
+                  <pre><code id="hero-cmd">curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh</code></pre>
                 </div>
-                <button class="copy-btn" id="hero-copy" type="button" hidden data-copy="curl -fsSL https://followcat.github.io/hc-tui/install.sh | sh" aria-label="Copy command">copy</button>
+                <button class="copy-btn" id="hero-copy" type="button" hidden data-copy="curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh" aria-label="Copy command">copy</button>
               </div>
             </div>
             <div class="hero-meta">
               <span id="hero-cmd-note">Installs to <code>~/.local/bin</code> without sudo, verified against <code>sha256sums.txt</code>.</span>
               <span class="hero-links">
-                <a href="https://github.com/followcat/hc-tui/releases">Releases</a>
+                <a href="https://github.com/Walkercito/blood-tui/releases">Releases</a>
                 <a href="#getting-started">Quick start</a>
                 <a href="#compatibility">Core matrix</a>
               </span>
@@ -155,10 +155,10 @@
         <figure class="term-window term-window--hero">
           <div class="term-bar" aria-hidden="true">
             <span class="term-dots"><span></span><span></span><span></span></span>
-            <span class="term-title">hc-tui v0.1.59 — local · acme-shop (main ↑2 ↓1)</span>
+            <span class="term-title">blood-tui v0.1.59 — local · acme-shop (main ↑2 ↓1)</span>
             <span class="term-tag term-tag--live">multi-pane · live</span>
           </div>
-          <img src="images/hc-tui.png" width="1600" height="900" fetchpriority="high" alt="hc-tui interface showing a sidebar with spaces, linked worktrees, and live agent status messages alongside three split terminal panes">
+          <img src="images/blood-tui.png" width="1600" height="900" fetchpriority="high" alt="blood-tui interface showing a sidebar with spaces, linked worktrees, and live agent status messages alongside three split terminal panes">
           <figcaption>Zero-config sidebar with Git ↑N ↓M counts, linked worktrees, and live agent status messages beside a three-pane workspace.</figcaption>
         </figure>
       </div>
@@ -171,7 +171,7 @@
           <span class="section-label">In action</span>
           <h2>Inspect outputs, switch trees, and manage checkouts without leaving your terminal</h2>
           <p>
-            Captured directly from real <code>hc-tui</code> rendering — works identically on local workspaces and across
+            Captured directly from real <code>blood-tui</code> rendering — works identically on local workspaces and across
             remote SSH machines.
           </p>
         </div>
@@ -180,7 +180,7 @@
           <!-- Spotlight 1: Quick Preview GIF (Code, Image, Audio) -->
           <article class="spotlight">
             <div class="spotlight-copy">
-              <span class="badge">hc-tui only</span>
+              <span class="badge">blood-tui only</span>
               <h3>Clickable file links &amp; Quick Preview (code, images &amp; audio)</h3>
               <p>
                 Hold <kbd>Ctrl</kbd> (or <kbd>Super</kbd>) over any OSC 8 <code>file://</code> URI or plain-text path
@@ -253,17 +253,17 @@
           <!-- Spotlight 3: Worktrees, Tabs & Machines GIF -->
           <article class="spotlight">
             <div class="spotlight-copy">
-              <span class="badge badge--teal">official hc &amp; fork</span>
+              <span class="badge badge--teal">official bc &amp; fork</span>
               <h3>Sidebar tab trees, status messages, Git worktrees &amp; Machines</h3>
               <p>
                 Keep parallel agents organized across branches, remote SSH hosts, and peer-to-peer Herdr networks
                 without bouncing out to extra shells. Git metadata and worktree overlays run on both official
-                <code>hc</code> and the fork.
+                <code>bc</code> and the fork.
               </p>
               <ul class="feature-list">
-                <li><strong>Live status messages &amp; expandable trees:</strong> agent rows show reported task titles or shell counts by default alongside <code>◌ waiting</code>; enable <code>[ui] workspace_tab_rows = true</code> <em>(hc-tui only)</em> for clickable tab and multi-agent subtrees, and jump workspaces with <kbd>Alt+PageUp</kbd>/<kbd>PageDown</kbd>.</li>
+                <li><strong>Live status messages &amp; expandable trees:</strong> agent rows show reported task titles or shell counts by default alongside <code>◌ waiting</code>; enable <code>[ui] workspace_tab_rows = true</code> <em>(blood-tui only)</em> for clickable tab and multi-agent subtrees, and jump workspaces with <kbd>Alt+PageUp</kbd>/<kbd>PageDown</kbd>.</li>
                 <li><strong>Git branches &amp; worktrees:</strong> shows live branch and upstream ahead/behind counts (<code>↑N ↓M</code>), nests linked worktrees under their main repo (distinguishing submodules cleanly), and provides <strong>New</strong>, <strong>Open</strong>, and safe <strong>Delete</strong> overlays.</li>
-                <li><strong>Machines popup (<kbd>Ctrl+B</kbd> <kbd>m</kbd>):</strong> displays online, <code>! needs login</code>, and peer-to-peer <code>network</code> states (<kbd>Enter</kbd> runs <code>machine.connect</code> on offline peers or <code>hc machine login</code> on SSH hosts; <kbd>n</kbd> spawns a new workspace).</li>
+                <li><strong>Machines popup (<kbd>Ctrl+B</kbd> <kbd>m</kbd>):</strong> displays online, <code>! needs login</code>, and peer-to-peer <code>network</code> states (<kbd>Enter</kbd> runs <code>machine.connect</code> on offline peers or <code>bc machine login</code> on SSH hosts; <kbd>n</kbd> spawns a new workspace).</li>
               </ul>
               <div class="key-strip">
                 <span><kbd>Alt+PgUp</kbd>/<kbd>PgDn</kbd> workspaces</span>
@@ -295,7 +295,7 @@
           <span class="section-label">Capabilities</span>
           <h2>Everything a multi-agent terminal workflow needs — nothing it doesn't</h2>
           <p>
-            One static binary talking directly to local or remote <code>hc</code> cores, preserving your spaces, tabs,
+            One static binary talking directly to local or remote <code>bc</code> cores, preserving your spaces, tabs,
             theme, and key bindings from Herdr.
           </p>
         </div>
@@ -306,7 +306,7 @@
             <h3><span class="dot dot--accent" aria-hidden="true"></span><span>Zero-config sidebar &amp; 24 canonical agent profiles</span></h3>
             <p>
               Reads spaces and tabs from the same read-only <code>herdr-app</code> document the desktop app uses,
-              grouping SSH and peer-to-peer machines in one unified sidebar. Out of the box, <code>hc-tui</code>
+              grouping SSH and peer-to-peer machines in one unified sidebar. Out of the box, <code>blood-tui</code>
               enables pinned agents, space headers, folded worker helpers, and live agent <code>status_message</code>
               rows (such as <code>2 shells still running</code> or Claude Code's task title) while persisting layout
               preferences per endpoint.
@@ -418,7 +418,7 @@
           <article class="bento-card bento-span-6">
             <h3><span class="dot dot--done" aria-hidden="true"></span><span>Zero-config multi-client sessions</span></h3>
             <p>
-              Attach to the same <code>hc</code> core from a laptop, desktop, and SSH terminal at once with zero
+              Attach to the same <code>bc</code> core from a laptop, desktop, and SSH terminal at once with zero
               configuration — no layout thrashing or focus fights.
             </p>
             <dl class="mini-kv">
@@ -437,10 +437,10 @@
           <article class="bento-card bento-span-6">
             <h3><span class="dot dot--working" aria-hidden="true"></span><span>Plain SSH, Docker containers &amp; image paste</span></h3>
             <p>
-              Attach over SSH (<code>hc-tui --remote host-a --session work</code>) using your existing
+              Attach over SSH (<code>blood-tui --remote host-a --session work</code>) using your existing
               <code>~/.ssh/config</code>, keys, and <code>ProxyJump</code> over a shared 10-minute OpenSSH control
               socket — or attach directly inside containers with
-              <code>hc-tui --remote docker://[user@]&lt;container&gt;</code> via the local <code>docker</code> CLI.
+              <code>blood-tui --remote docker://[user@]&lt;container&gt;</code> via the local <code>docker</code> CLI.
             </p>
             <dl class="mini-kv">
               <div>
@@ -455,17 +455,17 @@
             <h3><span class="dot dot--idle" aria-hidden="true"></span><span>In-client <code>--upgrade</code>, <code>--skill</code> &amp; focus API</span></h3>
             <p>
               24h-cached startup release check (opt out via <code>update.version_check = false</code> or
-              <code>HC_TUI_NO_UPDATE_CHECK=1</code>), plus <kbd>Ctrl+B</kbd> <kbd>u</kbd> to read release notes and
+              <code>BLOOD_TUI_NO_UPDATE_CHECK=1</code>), plus <kbd>Ctrl+B</kbd> <kbd>u</kbd> to read release notes and
               restart in place (safely refusing mise, Nix, cargo, and dev builds).
             </p>
             <dl class="mini-kv">
               <div>
-                <dt>Coding-agent manual (<code>hc-tui --skill</code>)</dt>
-                <dd>Install <a href="https://github.com/followcat/hc-tui/blob/main/skills/hc-tui/SKILL.md"><code>skills/hc-tui</code></a> so agents understand your spaces, worktrees, and sidebar status markers.</dd>
+                <dt>Coding-agent manual (<code>blood-tui --skill</code>)</dt>
+                <dd>Install <a href="https://github.com/Walkercito/blood-tui/blob/main/skills/blood-tui/SKILL.md"><code>skills/blood-tui</code></a> so agents understand your spaces, worktrees, and sidebar status markers.</dd>
               </div>
               <div>
-                <dt>External focus control (<code>hc-tui-focus</code>)</dt>
-                <dd>Scripts and agents can programmatically focus a terminal, space/tab, or sidebar index by writing a <code>schema: 1</code> request to the <code>hc-tui-focus</code> document via <code>doc.set</code>.</dd>
+                <dt>External focus control (<code>blood-tui-focus</code>)</dt>
+                <dd>Scripts and agents can programmatically focus a terminal, space/tab, or sidebar index by writing a <code>schema: 1</code> request to the <code>blood-tui-focus</code> document via <code>doc.set</code>.</dd>
               </div>
             </dl>
           </article>
@@ -525,7 +525,7 @@
                 Drag to select and auto-copy via OSC 52: hold <kbd>Shift+Drag</kbd> inside mouse-reporting TUIs (vim,
                 coding agents), or toggle <strong>Select text with plain left drag</strong> in the pane right-click menu
                 (saved per endpoint while keeping clicks forwarded to the program). Press <kbd>Ctrl+B</kbd> <kbd>[</kbd>
-                for vi <a href="https://github.com/followcat/hc-tui/blob/main/docs/keys.md#copy-mode">copy mode</a> with
+                for vi <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/keys.md#copy-mode">copy mode</a> with
                 <kbd>/</kbd> search and <kbd>y</kbd> yank.
               </p>
             </div>
@@ -535,7 +535,7 @@
                 <span class="term-title">OSC 52 selection</span>
                 <span class="term-tag">png</span>
               </div>
-              <img src="images/selection.png" width="1600" height="900" loading="lazy" alt="Highlighted text selected with the mouse inside an hc-tui terminal pane">
+              <img src="images/selection.png" width="1600" height="900" loading="lazy" alt="Highlighted text selected with the mouse inside an blood-tui terminal pane">
             </figure>
           </article>
 
@@ -555,7 +555,7 @@
                 <span class="term-title">Settings · Ctrl+B s</span>
                 <span class="term-tag">png</span>
               </div>
-              <img src="images/settings.png" width="1600" height="900" loading="lazy" alt="hc-tui Settings overlay listing built-in dark and light themes including Catppuccin, Tokyo Night, Dracula, Nord, Gruvbox, One Dark, and Solarized">
+              <img src="images/settings.png" width="1600" height="900" loading="lazy" alt="blood-tui Settings overlay listing built-in dark and light themes including Catppuccin, Tokyo Night, Dracula, Nord, Gruvbox, One Dark, and Solarized">
             </figure>
           </article>
 
@@ -567,7 +567,7 @@
                 Bind a key such as <kbd>Alt+F</kbd> to a <code>type = "popup"</code> shell in your Herdr config for a
                 persistent per-tab floating shell starting in that tab's directory — dimmed backdrop, gutter, drop
                 shadow, and accent frame (or <code>persistent = false</code> for one-shot popups). See
-                <a href="https://github.com/followcat/hc-tui/blob/main/docs/keys.md#floating-terminal">docs/keys.md</a>
+                <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/keys.md#floating-terminal">docs/keys.md</a>
                 for the snippet.
               </p>
             </div>
@@ -578,7 +578,7 @@
                   <span class="term-title">Layered popup chrome</span>
                   <span class="term-tag">png</span>
                 </div>
-                <img src="images/popup.png" width="1600" height="900" loading="lazy" alt="A persistent floating shell popup in hc-tui with a dimmed backdrop, gutter, rounded border, and shadow">
+                <img src="images/popup.png" width="1600" height="900" loading="lazy" alt="A persistent floating shell popup in blood-tui with a dimmed backdrop, gutter, rounded border, and shadow">
               </figure>
               <figure class="term-window">
                 <div class="term-bar" aria-hidden="true">
@@ -602,7 +602,7 @@
           <h2>Single binary, SHA-256 verified before install</h2>
           <p>
             Fetches the archive for your OS and architecture, verifies its checksum against <code>sha256sums.txt</code>,
-            installs into <code>~/.local/bin</code> without sudo, and installs official <code>hc</code> if missing.
+            installs into <code>~/.local/bin</code> without sudo, and installs official <code>bc</code> if missing.
           </p>
         </div>
 
@@ -614,9 +614,9 @@
                 <div class="cmd-box">
                   <div class="cmd-scroll">
                     <span class="cmd-prompt" aria-hidden="true">$</span>
-                    <pre><code>curl -fsSL https://followcat.github.io/hc-tui/install.sh | sh</code></pre>
+                    <pre><code>curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh</code></pre>
                   </div>
-                  <button class="copy-btn" type="button" hidden data-copy="curl -fsSL https://followcat.github.io/hc-tui/install.sh | sh" aria-label="Copy latest install command">copy</button>
+                  <button class="copy-btn" type="button" hidden data-copy="curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh" aria-label="Copy latest install command">copy</button>
                 </div>
                 <p class="note">
                   Also attached to every GitHub release at <code>releases/latest/download/install.sh</code>.
@@ -628,13 +628,13 @@
                 <div class="cmd-box">
                   <div class="cmd-scroll">
                     <span class="cmd-prompt" aria-hidden="true">$</span>
-                    <pre><code>mise use -g github:followcat/hc-tui</code></pre>
+                    <pre><code>mise use -g github:Walkercito/blood-tui</code></pre>
                   </div>
-                  <button class="copy-btn" type="button" hidden data-copy="mise use -g github:followcat/hc-tui" aria-label="Copy mise install command">copy</button>
+                  <button class="copy-btn" type="button" hidden data-copy="mise use -g github:Walkercito/blood-tui" aria-label="Copy mise install command">copy</button>
                 </div>
                 <p class="note">
-                  To bump an existing pin: <code>mise upgrade --bump github:followcat/hc-tui</code>. mise does not
-                  install <code>hc</code>; use the script above when <code>hc</code> is missing.
+                  To bump an existing pin: <code>mise upgrade --bump github:Walkercito/blood-tui</code>. mise does not
+                  install <code>bc</code>; use the script above when <code>bc</code> is missing.
                 </p>
               </div>
 
@@ -642,23 +642,23 @@
                 <div class="subhead">Pin a specific version</div>
                 <div class="cmd-box cmd-box--multi">
                   <div class="cmd-scroll">
-                    <pre><code>curl -fsSL https://followcat.github.io/hc-tui/install.sh \
-  | HC_TUI_VERSION=v0.1.59 sh</code></pre>
+                    <pre><code>curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh \
+  | BLOOD_TUI_VERSION=v0.1.59 sh</code></pre>
                   </div>
-                  <button class="copy-btn" type="button" hidden data-copy="curl -fsSL https://followcat.github.io/hc-tui/install.sh | HC_TUI_VERSION=v0.1.59 sh" aria-label="Copy version-pinned install command">copy</button>
+                  <button class="copy-btn" type="button" hidden data-copy="curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | BLOOD_TUI_VERSION=v0.1.59 sh" aria-label="Copy version-pinned install command">copy</button>
                 </div>
                 <dl class="env-list">
                   <div>
-                    <dt><code>HC_TUI_VERSION</code></dt>
+                    <dt><code>BLOOD_TUI_VERSION</code></dt>
                     <dd>Pin a release tag (<code>v0.1.59</code> or <code>0.1.59</code>); latest by default.</dd>
                   </div>
                   <div>
-                    <dt><code>HC_TUI_INSTALL_DIR</code></dt>
+                    <dt><code>BLOOD_TUI_INSTALL_DIR</code></dt>
                     <dd>Target directory (default <code>~/.local/bin</code>).</dd>
                   </div>
                   <div>
-                    <dt><code>HC_TUI_SKIP_CORE=1</code></dt>
-                    <dd>Skip installing the official <code>hc</code> core.</dd>
+                    <dt><code>BLOOD_TUI_SKIP_CORE=1</code></dt>
+                    <dd>Skip installing the official <code>bc</code> core.</dd>
                   </div>
                 </dl>
               </div>
@@ -670,13 +670,13 @@
                 <div class="cmd-box">
                   <div class="cmd-scroll">
                     <span class="cmd-prompt" aria-hidden="true">$</span>
-                    <pre><code>hc-tui --upgrade</code></pre>
+                    <pre><code>blood-tui --upgrade</code></pre>
                   </div>
-                  <button class="copy-btn" type="button" hidden data-copy="hc-tui --upgrade" aria-label="Copy upgrade command">copy</button>
+                  <button class="copy-btn" type="button" hidden data-copy="blood-tui --upgrade" aria-label="Copy upgrade command">copy</button>
                 </div>
                 <p class="note">
-                  Upgrades the directory of the running binary (or set <code>HC_TUI_VERSION=v&lt;version&gt;</code> to
-                  switch releases). Inside hc-tui, <kbd>Ctrl+B</kbd> <kbd>u</kbd> shows release notes, updates locally,
+                  Upgrades the directory of the running binary (or set <code>BLOOD_TUI_VERSION=v&lt;version&gt;</code> to
+                  switch releases). Inside blood-tui, <kbd>Ctrl+B</kbd> <kbd>u</kbd> shows release notes, updates locally,
                   and restarts in place.
                 </p>
               </div>
@@ -685,15 +685,15 @@
                 <div class="subhead">Package managers, uninstall &amp; source builds</div>
                 <p class="note">
                   Package-managed installs are refused safely with their own command: mise prints
-                  <code>mise upgrade --bump github:followcat/hc-tui</code>; Nix and cargo follow the configuration that
-                  installed them. Homebrew has no hc-tui formula; <code>brew upgrade hc-tui</code> is printed only for an
-                  existing keg. Uninstall a script install with <code>rm ~/.local/bin/hc-tui</code>.
+                  <code>mise upgrade --bump github:Walkercito/blood-tui</code>; Nix and cargo follow the configuration that
+                  installed them. Homebrew has no blood-tui formula; <code>brew upgrade blood-tui</code> is printed only for an
+                  existing keg. Uninstall a script install with <code>rm ~/.local/bin/blood-tui</code>.
                 </p>
                 <p class="note">
                   Checksum verification uses <code>sha256sum</code>, <code>shasum</code>, or <code>openssl</code>.
                   Building from source needs stable Rust (edition 2024) and Zig 0.16.0 — see
-                  <a href="https://github.com/followcat/hc-tui#build-from-source">Build from source</a> and
-                  <a href="https://github.com/followcat/hc-tui/blob/main/docs/install.md">docs/install.md</a>.
+                  <a href="https://github.com/Walkercito/blood-tui#build-from-source">Build from source</a> and
+                  <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/install.md">docs/install.md</a>.
                 </p>
               </div>
             </div>
@@ -724,7 +724,7 @@
                   <tr>
                     <td>macOS arm64</td>
                     <td><code>aarch64-apple-darwin</code></td>
-                    <td><span class="cell-status"><span class="dot dot--done" aria-hidden="true"></span>Passes CI · tried live on Apple Silicon with official <code>hc</code></span></td>
+                    <td><span class="cell-status"><span class="dot dot--done" aria-hidden="true"></span>Passes CI · tried live on Apple Silicon with official <code>bc</code></span></td>
                   </tr>
                   <tr>
                     <td>macOS Intel</td>
@@ -746,7 +746,7 @@
           <span class="section-label">Quick start</span>
           <h2>First commands and essential keys</h2>
           <p>
-            <code>hc-tui</code> starts a local <code>hc</code> core automatically when nothing answers on the session
+            <code>blood-tui</code> starts a local <code>bc</code> core automatically when nothing answers on the session
             socket. Detach with <kbd>Ctrl+B</kbd> <kbd>q</kbd> and your core and terminals keep running.
           </p>
         </div>
@@ -754,13 +754,13 @@
         <div class="start-grid">
           <div class="cmd-box cmd-box--multi">
             <div class="cmd-scroll">
-              <pre><code>hc-tui                                          # default local session
-hc-tui --session work
-hc-tui --remote host-a --session work           # attach over plain SSH
-hc-tui --remote docker://dev-box --session work # attach inside Docker container
-hc-tui --skill                                  # print the coding-agent manual</code></pre>
+              <pre><code>blood-tui                                          # default local session
+blood-tui --session work
+blood-tui --remote host-a --session work           # attach over plain SSH
+blood-tui --remote docker://dev-box --session work # attach inside Docker container
+blood-tui --skill                                  # print the coding-agent manual</code></pre>
             </div>
-            <button class="copy-btn" type="button" hidden data-copy="hc-tui&#10;hc-tui --session work&#10;hc-tui --remote host-a --session work&#10;hc-tui --remote docker://dev-box --session work&#10;hc-tui --skill" aria-label="Copy startup commands">copy</button>
+            <button class="copy-btn" type="button" hidden data-copy="blood-tui&#10;blood-tui --session work&#10;blood-tui --remote host-a --session work&#10;blood-tui --remote docker://dev-box --session work&#10;blood-tui --skill" aria-label="Copy startup commands">copy</button>
           </div>
 
           <div class="keys-layout">
@@ -781,7 +781,7 @@ hc-tui --skill                                  # print the coding-agent manual<
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Alt+PageUp</kbd>, <kbd>Alt+PageDown</kbd></td>
-                      <td>Switch to previous / next workspace (<em>hc-tui default</em>)</td>
+                      <td>Switch to previous / next workspace (<em>blood-tui default</em>)</td>
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+B</kbd> <kbd>c</kbd></td>
@@ -809,7 +809,7 @@ hc-tui --skill                                  # print the coding-agent manual<
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+B</kbd> <kbd>m</kbd></td>
-                      <td>Machines popup (login &amp; new workspace, <em>hc-tui only</em>)</td>
+                      <td>Machines popup (login &amp; new workspace, <em>blood-tui only</em>)</td>
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+B</kbd> <kbd>s</kbd></td>
@@ -825,7 +825,7 @@ hc-tui --skill                                  # print the coding-agent manual<
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+B</kbd> <kbd>q</kbd></td>
-                      <td>Detach (<code>hc</code> keeps running)</td>
+                      <td>Detach (<code>bc</code> keeps running)</td>
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+G</kbd></td>
@@ -833,7 +833,7 @@ hc-tui --skill                                  # print the coding-agent manual<
                     </tr>
                     <tr>
                       <td class="key-cell"><kbd>Ctrl+Click</kbd></td>
-                      <td>Quick Preview code, image, audio, or HTML link (<em>hc-tui only</em>)</td>
+                      <td>Quick Preview code, image, audio, or HTML link (<em>blood-tui only</em>)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -841,9 +841,9 @@ hc-tui --skill                                  # print the coding-agent manual<
               <p class="note">
                 Custom bindings from <code>~/.config/herdr/config.toml</code> override these defaults. For copy mode,
                 resize mode, scrolling, and optional
-                <a href="https://github.com/followcat/hc-tui/blob/main/docs/keys.md#alt-shortcuts">Alt shortcuts</a>
+                <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/keys.md#alt-shortcuts">Alt shortcuts</a>
                 (<kbd>Alt+Left</kbd>/<kbd>Right</kbd>, <kbd>Alt+Up</kbd>/<kbd>Down</kbd>, <kbd>Alt+F</kbd>), read the
-                full <a href="https://github.com/followcat/hc-tui/blob/main/docs/keys.md">Keys guide</a>.
+                full <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/keys.md">Keys guide</a>.
               </p>
             </div>
 
@@ -853,7 +853,7 @@ hc-tui --skill                                  # print the coding-agent manual<
                 <span class="term-title">Key bindings · Ctrl+B ?</span>
                 <span class="term-tag">searchable</span>
               </div>
-              <img src="images/keybinds.png" width="1600" height="900" loading="lazy" alt="Searchable key bindings overlay in hc-tui opened with Ctrl+B ?">
+              <img src="images/keybinds.png" width="1600" height="900" loading="lazy" alt="Searchable key bindings overlay in blood-tui opened with Ctrl+B ?">
               <figcaption>Press <kbd>Ctrl+B</kbd> <kbd>?</kbd> anytime to search your active binding table.</figcaption>
             </figure>
           </div>
@@ -866,7 +866,7 @@ hc-tui --skill                                  # print the coding-agent manual<
       <div class="container">
         <div class="section-head">
           <span class="section-label">Core compatibility</span>
-          <h2>Works cleanly with official <code>hc</code> and the followcat fork</h2>
+          <h2>Works cleanly with official <code>bc</code> and the followcat fork</h2>
           <p>
             Capabilities are discovered per core from <code>hello.result.features</code> and field presence, so one
             sidebar can mix official and fork machines cleanly without errors or retry loops.
@@ -877,15 +877,15 @@ hc-tui --skill                                  # print the coding-agent manual<
           <div class="compat-pill">
             <h3>Tested against 0.1.23</h3>
             <p>
-              Built and tested in CI against pinned official <code>hc</code> <strong>0.1.23</strong> and the
-              <a href="https://github.com/followcat/herdr-core">followcat/herdr-core</a> fork
+              Built and tested in CI against pinned official <code>bc</code> <strong>0.1.23</strong> and the
+              <a href="https://github.com/Walkercito/blood-core">Walkercito/blood-core</a> fork
               <strong>0.1.22-followcat.1</strong>.
             </p>
           </div>
           <div class="compat-pill compat-pill--muted">
             <h3>Older official cores: 0.1.18+</h3>
             <p>
-              Official <code>hc</code> releases from <strong>0.1.18</strong> onward keep working; capabilities absent on
+              Official <code>bc</code> releases from <strong>0.1.18</strong> onward keep working; capabilities absent on
               older cores fall back or stay off cleanly.
             </p>
           </div>
@@ -896,9 +896,9 @@ hc-tui --skill                                  # print the coding-agent manual<
             <thead>
               <tr>
                 <th scope="col">Capability</th>
-                <th scope="col">Official <code>hc</code></th>
-                <th scope="col">Fork <code>hc</code></th>
-                <th scope="col">On official <code>hc</code></th>
+                <th scope="col">Official <code>bc</code></th>
+                <th scope="col">Fork <code>bc</code></th>
+                <th scope="col">On official <code>bc</code></th>
               </tr>
             </thead>
             <tbody>
@@ -956,9 +956,9 @@ hc-tui --skill                                  # print the coding-agent manual<
 
         <p class="note compat-foot">
           Full capability matrix in
-          <a href="https://github.com/followcat/hc-tui/blob/main/docs/compatibility.md">docs/compatibility.md</a>, and
+          <a href="https://github.com/Walkercito/blood-tui/blob/main/docs/compatibility.md">docs/compatibility.md</a>, and
           the fork's client contract in
-          <a href="https://github.com/followcat/herdr-core/blob/v0.1.22-followcat.1/docs/fork-features.md">docs/fork-features.md</a>.
+          <a href="https://github.com/Walkercito/blood-core/blob/v0.1.22-followcat.1/docs/fork-features.md">docs/fork-features.md</a>.
         </p>
       </div>
     </section>
@@ -970,43 +970,43 @@ hc-tui --skill                                  # print the coding-agent manual<
         <div class="link-col">
           <h3><span class="dot dot--accent" aria-hidden="true"></span><span>Project</span></h3>
           <ul>
-            <li><a href="https://github.com/followcat/hc-tui">GitHub repository</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/releases">Releases &amp; checksums</a></li>
-            <li><a href="https://github.com/followcat/hc-tui#build-from-source">Build from source</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/LICENSE">Apache License 2.0</a></li>
-            <li><a href="https://followcat.github.io/backlot/">backlot (agent-studio fork)</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui">GitHub repository</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/releases">Releases &amp; checksums</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui#build-from-source">Build from source</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/LICENSE">Apache License 2.0</a></li>
+            <li><a href="https://github.com/Walkercito/blood-core">backlot (agent-studio fork)</a></li>
           </ul>
         </div>
 
         <div class="link-col">
           <h3><span class="dot dot--done" aria-hidden="true"></span><span>Documentation</span></h3>
           <ul>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/install.md">Install, upgrade, uninstall</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/keys.md">Keys, Quick Preview &amp; Alt shortcuts</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/remote.md">Remote use over SSH</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/compatibility.md">Core compatibility</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/troubleshooting.md">Troubleshooting</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/runtime.md">Runtime behaviour &amp; Kitty graphics</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/sidebar.md">Sidebar data &amp; presentation</a></li>
-            <li><a href="https://github.com/followcat/hc-tui/blob/main/docs/layout.md">Shared structure &amp; layout</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/install.md">Install, upgrade, uninstall</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/keys.md">Keys, Quick Preview &amp; Alt shortcuts</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/remote.md">Remote use over SSH</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/compatibility.md">Core compatibility</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/troubleshooting.md">Troubleshooting</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/runtime.md">Runtime behaviour &amp; Kitty graphics</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/sidebar.md">Sidebar data &amp; presentation</a></li>
+            <li><a href="https://github.com/Walkercito/blood-tui/blob/main/docs/layout.md">Shared structure &amp; layout</a></li>
           </ul>
         </div>
 
         <div class="link-col">
           <h3><span class="dot dot--working" aria-hidden="true"></span><span>Core &amp; Upstream</span></h3>
           <ul>
-            <li><a href="https://github.com/herdrdev/herdr-core">herdr-core (upstream)</a></li>
-            <li><a href="https://github.com/followcat/herdr-core">followcat/herdr-core (fork)</a></li>
-            <li><a href="https://github.com/followcat/herdr-core/blob/v0.1.22-followcat.1/docs/fork-features.md">Fork client contract</a></li>
+            <li><a href="https://github.com/Walkercito/blood-core">blood-core (upstream)</a></li>
+            <li><a href="https://github.com/Walkercito/blood-core">Walkercito/blood-core (fork)</a></li>
+            <li><a href="https://github.com/Walkercito/blood-core/blob/v0.1.22-followcat.1/docs/fork-features.md">Fork client contract</a></li>
           </ul>
         </div>
       </div>
 
       <div class="related-callout">
         <p>
-          <strong>Related project:</strong> <code>hc-tui</code> stays a plain, general-purpose terminal client for
-          <code>herdr-core</code> (<code>hc</code>). <a href="https://followcat.github.io/backlot/">backlot</a> is a
-          separate work-in-progress project forked from <code>hc-tui</code> that also runs on <code>hc</code>, adding a
+          <strong>Related project:</strong> <code>blood-tui</code> stays a plain, general-purpose terminal client for
+          <code>blood-core</code> (<code>bc</code>). <a href="https://github.com/Walkercito/blood-core">backlot</a> is a
+          separate work-in-progress project forked from <code>blood-tui</code> that also runs on <code>bc</code>, adding a
           film-studio layer to coordinate a cast of coding agents with separate git worktrees, a ledger, and gated
           actions (its plain multiplexer lives behind <code>backlot --plain</code>).
         </p>
@@ -1014,7 +1014,7 @@ hc-tui --skill                                  # print the coding-agent manual<
 
       <div class="disclaimer">
         <p>
-          <strong>Unofficial project:</strong> hc-tui is an independent terminal client for <code>herdr-core</code> and
+          <strong>Unofficial project:</strong> blood-tui is an independent terminal client for <code>blood-core</code> and
           is not affiliated with or endorsed by the Herdr project.
         </p>
         <p>Licensed under Apache License 2.0 · No tracking, no third-party scripts.</p>
@@ -1083,7 +1083,7 @@ hc-tui --skill                                  # print the coding-agent manual<
         toggle.addEventListener('click', function () {
           var next = currentTheme() === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
-          try { localStorage.setItem('hc-tui-theme', next); } catch (e) {}
+          try { localStorage.setItem('blood-tui-theme', next); } catch (e) {}
           syncThemeBtn();
         });
       }

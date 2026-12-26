@@ -11,7 +11,7 @@ from checks import text
 from sessions import Core, Reference, digest
 from tails import teardown_equivalent
 
-FIXTURES = REPO / 'crates/hc-tui/tests/fixtures'
+FIXTURES = REPO / 'crates/blood-tui/tests/fixtures'
 
 
 def mouse_config(core):
@@ -60,7 +60,7 @@ def replay(args, fixture, reference=False):
             program.send(setup)
             wait_program(core, program, program.serial)
         if not reference:
-            core.ui = Pty([str(args.hc_tui), '--session', core.session], core.env,
+            core.ui = Pty([str(args.blood_tui), '--session', core.session], core.env,
                           core.cwd, 120, 40, cell_px=expected.get('host_cell_px', (10, 20)))
         core.ui.keyboard_flags_reply = expected.get('host_keyboard_flags_reply', 0)
         core.ui.sgr_pixel_mouse_reply = expected.get('host_sgr_pixel_mouse_reply', 0)
@@ -179,12 +179,12 @@ def wait_tail(owner, programs, offsets, expected, timeout=5):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['hc', 'hc-tui', 'config', 'decoder', 'out']:
+    for name in ['hc', 'blood-tui', 'config', 'decoder', 'out']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--reference-manifest', type=Path)
     parser.add_argument('--fixture', choices=[p.name for p in FIXTURES.glob('reference-*.json')], action='append')
     args = parser.parse_args()
-    for name in ['hc', 'hc_tui', 'config', 'decoder']:
+    for name in ['hc', 'blood_tui', 'config', 'decoder']:
         setattr(args, name, getattr(args, name).resolve(strict=True))
     args.reference_binary = None
     if args.reference_manifest:
@@ -197,7 +197,7 @@ def main():
         raise ValueError('captures must be outside the public repository')
     args.out.mkdir(parents=True, exist_ok=False)
     (args.out / 'provenance.json').write_text(json.dumps({
-        'candidate_sha256': digest(args.hc_tui), 'core_sha256': digest(args.hc),
+        'candidate_sha256': digest(args.blood_tui), 'core_sha256': digest(args.hc),
         'decoder_sha256': digest(args.decoder),
         'config_sha256': digest(args.config), 'reference_revision': REFERENCE,
     }, indent=2) + '\n')

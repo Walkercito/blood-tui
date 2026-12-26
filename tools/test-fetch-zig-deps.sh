@@ -123,7 +123,7 @@ case "$out" in
     *) bad "missing timeout report: $out" ;;
 esac
 
-# --- the zig command line mirrors crates/hc-vt/build.rs ------------------------
+# --- the zig command line mirrors crates/blood-vt/build.rs ------------------------
 # A real build, not --fetch: lazy dependencies are only requested while
 # build.zig runs. The stub records one argument per line.
 run ok >/dev/null

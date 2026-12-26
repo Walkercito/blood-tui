@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to hc-tui are documented here. The format follows
+All notable changes to blood-tui are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -10,7 +10,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: opt-in `[ui] show_terminal_id = true` (default `false`, live-reloaded) displays each pane's machine-local `hc` terminal ID (`t1`, `t3p`, stripping any `<machine>/` prefix) purely in client chrome without writing `herdr.title`: single-pane tabs append `·(<id>)` in the desktop tab bar (keeping `rename tab` clean), and multi-pane tabs show `<id>` or `<title>·(<id>)` at the top-left of every visible top pane border wider than 4 cells (including zoomed, mobile, and hidden-tab-bar layouts), with suffix-preserving truncation, overflow-ellipsis reservation, and mouse badge clearance (#185).
+- blood-tui only: opt-in `[ui] show_terminal_id = true` (default `false`, live-reloaded) displays each pane's machine-local `hc` terminal ID (`t1`, `t3p`, stripping any `<machine>/` prefix) purely in client chrome without writing `herdr.title`: single-pane tabs append `·(<id>)` in the desktop tab bar (keeping `rename tab` clean), and multi-pane tabs show `<id>` or `<title>·(<id>)` at the top-left of every visible top pane border wider than 4 cells (including zoomed, mobile, and hidden-tab-bar layouts), with suffix-preserving truncation, overflow-ellipsis reservation, and mouse badge clearance (#185).
 
 ### Fixed
 
@@ -21,12 +21,12 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: clear clickable mouse-tracking indicator (`◉ MOUSE · app` / `○ MOUSE · local`) on the tab bar right edge — with matching badges on split pane top borders, floating/worker popup borders, the mobile header, and a top-right pane fallback when the tab bar is hidden — whenever the focused terminal enables VT mouse tracking (`1000`/`1002`/`1003`). Click the badge, press `Ctrl+B M` (`keys.toggle_mouse_tracking`, default `"prefix+shift+m"`), or use **Pause/Resume pane mouse tracking** in the pane right-click menu to toggle per-pane local mode (plain left-drag selection, wheel scrollback, primary-screen `PageUp`/`PageDown`, and context menu) while keeping hc-tui chrome clickable.
-- hc-tui only: a Nix flake that builds hc-tui from source on Linux: `nix run github:followcat/hc-tui` (#183, #184).
+- blood-tui only: clear clickable mouse-tracking indicator (`◉ MOUSE · app` / `○ MOUSE · local`) on the tab bar right edge — with matching badges on split pane top borders, floating/worker popup borders, the mobile header, and a top-right pane fallback when the tab bar is hidden — whenever the focused terminal enables VT mouse tracking (`1000`/`1002`/`1003`). Click the badge, press `Ctrl+B M` (`keys.toggle_mouse_tracking`, default `"prefix+shift+m"`), or use **Pause/Resume pane mouse tracking** in the pane right-click menu to toggle per-pane local mode (plain left-drag selection, wheel scrollback, primary-screen `PageUp`/`PageDown`, and context menu) while keeping blood-tui chrome clickable.
+- blood-tui only: a Nix flake that builds blood-tui from source on Linux: `nix run github:Walkercito/blood-tui` (#183, #184).
 
 ### Changed
 
-- Expanded the built-in `hc-tui` agent skill (`hc-tui --skill` / `skills/hc-tui/SKILL.md`) with clear workspace placement, topology, lifetime, and handoff rules for opening another agent in a new tab in the same workspace.
+- Expanded the built-in `blood-tui` agent skill (`blood-tui --skill` / `skills/blood-tui/SKILL.md`) with clear workspace placement, topology, lifetime, and handoff rules for opening another agent in a new tab in the same workspace.
 
 ### Fixed
 
@@ -36,19 +36,19 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- Workspaces can be reordered by dragging their rows in the expanded sidebar (default, compact and multi-machine), like herdr 0.9.5. A repository's checkout moves together with its linked worktrees, and a row stays on its own machine. The order is kept in the shared `hc-tui` layout document, so every client shows it; the `herdr-app` document is not written (#173, #180).
-- hc-tui only: `--remote ssh+docker://[user@]host[:port]/[user@]container` connects to an `hc` session inside a remote Docker container through `ssh` and the host's `docker` CLI, using authority-namespaced `ControlPath=<dir>/sd<tag>-%C` sockets (isolating `ssh+docker://` from plain SSH and across SSH config aliases with distinct `SetEnv DOCKER_CONTEXT` stanzas) and terminal fail-closed core-identity pinning (`hello.core.id`) with compact narrow-terminal restart notices (#175).
+- Workspaces can be reordered by dragging their rows in the expanded sidebar (default, compact and multi-machine), like herdr 0.9.5. A repository's checkout moves together with its linked worktrees, and a row stays on its own machine. The order is kept in the shared `blood-tui` layout document, so every client shows it; the `herdr-app` document is not written (#173, #180).
+- blood-tui only: `--remote ssh+docker://[user@]host[:port]/[user@]container` connects to an `hc` session inside a remote Docker container through `ssh` and the host's `docker` CLI, using authority-namespaced `ControlPath=<dir>/sd<tag>-%C` sockets (isolating `ssh+docker://` from plain SSH and across SSH config aliases with distinct `SetEnv DOCKER_CONTEXT` stanzas) and terminal fail-closed core-identity pinning (`hello.core.id`) with compact narrow-terminal restart notices (#175).
 
 ### Changed
 
-- Retired seven always-on hc-tui `[ui]` toggles (`agent_panel_space_headers`, `agent_row_status_message`, `fold_worker_helpers`, `nest_worker_terminals`, `pinned_agents`, `popup_backdrop`, and `popup_shadow`) so these sidebar and modal improvements are built-in behavior. Existing `config.toml` files containing these keys are silently accepted without unknown-key diagnostics.
+- Retired seven always-on blood-tui `[ui]` toggles (`agent_panel_space_headers`, `agent_row_status_message`, `fold_worker_helpers`, `nest_worker_terminals`, `pinned_agents`, `popup_backdrop`, and `popup_shadow`) so these sidebar and modal improvements are built-in behavior. Existing `config.toml` files containing these keys are silently accepted without unknown-key diagnostics.
 - The keyboard lock moved from `Ctrl+G` to `Ctrl+B Ctrl+G`, so programs receive `Ctrl+G`: Claude Code, Pi, Codex CLI and Gemini CLI open your prompt in an editor with it. While locked, `Ctrl+G` alone unlocks and the prefix still goes straight to the program. The new `[keys] toggle_lock` changes the key; `toggle_lock = "ctrl+g"` restores the old behaviour and `[]` turns the lock off (#178, #179).
 
 ### Fixed
 
 - Inline images drawn with Kitty Unicode placeholders, such as Claude Code's thumbnails, now show instead of staying blank. They also work on host terminals without placeholder support, such as WezTerm (#147, #177).
 - Starting an agent that checks its saved sign-in first, such as Antigravity CLI, no longer rings or shows "needs attention" each time. A sign-in the agent asks for later, and any other question or permission prompt, still alerts (#181).
-- Hardened Unix SSH `ControlPath` handling across plain SSH and `ssh+docker://`: reserve OpenSSH's 17-byte temporary mux bind suffix (`MAX_SOCKET_PATH - 17`: 90 bytes on Linux, 86 on macOS) and omit `hc-tui`'s control options without creating a control directory whenever the resolved directory is non-absolute, non-UTF-8, or contains whitespace, quotes, `%`, `$`, or control characters (#175).
+- Hardened Unix SSH `ControlPath` handling across plain SSH and `ssh+docker://`: reserve OpenSSH's 17-byte temporary mux bind suffix (`MAX_SOCKET_PATH - 17`: 90 bytes on Linux, 86 on macOS) and omit `blood-tui`'s control options without creating a control directory whenever the resolved directory is non-absolute, non-UTF-8, or contains whitespace, quotes, `%`, `$`, or control characters (#175).
 
 ## 0.1.56 — 2026-12-24
 
@@ -66,7 +66,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- External focus requests via the `hc-tui-focus` document now accept an optional top-level `"from"` terminal address (such as `$HC_TERMINAL_ID`). When `"from"` matches the currently open popup and its target resolves, `hc-tui` closes an ephemeral popup (or hides a persistent float without auto-restoring on return) and jumps focus immediately, letting popup-hosted switchers and hubs jump without polling for exit or sleeping; unrelated requests while a popup is open remain blocked.
+- External focus requests via the `blood-tui-focus` document now accept an optional top-level `"from"` terminal address (such as `$BC_TERMINAL_ID`). When `"from"` matches the currently open popup and its target resolves, `blood-tui` closes an ephemeral popup (or hides a persistent float without auto-restoring on return) and jumps focus immediately, letting popup-hosted switchers and hubs jump without polling for exit or sleeping; unrelated requests while a popup is open remain blocked.
 
 ### Fixed
 
@@ -77,14 +77,14 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Changed
 
-- A session without workspaces no longer stays blank: like herdr 0.9.5, `hc-tui` creates a default workspace when it starts on an empty core, when the last workspace is closed and when its last shell exits. Several clients on one core create one between them (#170).
+- A session without workspaces no longer stays blank: like herdr 0.9.5, `blood-tui` creates a default workspace when it starts on an empty core, when the last workspace is closed and when its last shell exits. Several clients on one core create one between them (#170).
 
 ## 0.1.52 — 2026-12-22
 
 ### Added
 
-- hc-tui only: Enable **Select text with plain left drag** in the pane context menu to select text in mouse-reporting tiled panes while keeping clicks available to the program. The choice is saved per endpoint and defaults to off (#167).
-- hc-tui only: `[experimental] register_herdr_app_terminals = true` (default `false`) opts in to registering newly created workspaces and single-terminal tabs in the target machine's `herdr-app` document via CAS `doc.set` while preserving all unknown fields, so headless `hc-tui` + Herdr mobile setups stay in sync without `herdr-app` desktop running (#168, #169).
+- blood-tui only: Enable **Select text with plain left drag** in the pane context menu to select text in mouse-reporting tiled panes while keeping clicks available to the program. The choice is saved per endpoint and defaults to off (#167).
+- blood-tui only: `[experimental] register_blood_app_terminals = true` (default `false`) opts in to registering newly created workspaces and single-terminal tabs in the target machine's `herdr-app` document via CAS `doc.set` while preserving all unknown fields, so headless `blood-tui` + Herdr mobile setups stay in sync without `herdr-app` desktop running (#168, #169).
 - `Shift+Wheel` and `Shift+PageUp`/`Shift+PageDown` now always scroll local scrollback on the primary screen (in both tiled panes and persistent floats), providing a consistent escape hatch alongside `Shift+Drag` when a program leaves mouse tracking or application-cursor mode enabled outside the alternate screen.
 
 ### Fixed
@@ -96,7 +96,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: Quick Preview now supports `.html` / `.htm` files (including `sandbox:/...` report links) across local and remote machines with zero configuration:
+- blood-tui only: Quick Preview now supports `.html` / `.htm` files (including `sandbox:/...` report links) across local and remote machines with zero configuration:
   - Built-in three-mode preview: **Gallery** (default when embedded `data:image/*` figures in DOM `<img>` tags or inline `<script>` data, or local relative images, are present — displaying each figure's section heading, context note, and `<figcaption>`/`alt` caption above centered Kitty graphics or 24-bit half-block rendering with slide navigation), **Reader** (`t`/`Tab`, extracted headings/paragraphs/lists/tables with soft-wrap and `/` search), and **Source** (`s`, raw HTML with long inline `data:*;base64,...` blobs collapsed for readability, line numbers, and `e` `$EDITOR` jump).
   - Zero-config host browser launch (`o`): honors a compatible `[ui] file_link_opener` when configured and otherwise opens local files directly or materializes remote HTML into a private `0600` temporary file (cleaned up automatically on exit) for `xdg-open` / `open`.
 
@@ -116,7 +116,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: text files opened in the `Ctrl+Click` Quick Preview modal now soft-wrap automatically to the modal width (handling CJK wide glyphs, tabs, wrapped target-line highlights, search matches across wrap boundaries, and responsive resizing), with `w` toggling between wrapped and horizontal-pan mode while keeping the top visible line anchored.
+- blood-tui only: text files opened in the `Ctrl+Click` Quick Preview modal now soft-wrap automatically to the modal width (handling CJK wide glyphs, tabs, wrapped target-line highlights, search matches across wrap boundaries, and responsive resizing), with `w` toggling between wrapped and horizontal-pan mode while keeping the top visible line anchored.
 
 ### Changed
 
@@ -133,7 +133,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: `--remote docker://[user@]<container>` connects to an `hc` session inside a Docker container through the local `docker` CLI and its active context.
+- blood-tui only: `--remote docker://[user@]<container>` connects to an `hc` session inside a Docker container through the local `docker` CLI and its active context.
 
 ### Fixed
 
@@ -145,7 +145,7 @@ All notable changes to hc-tui are documented here. The format follows
 ### Added
 
 - Inline kitty images now crop around everything composited over the pane surface instead of painting through it, matching the herdr TUI: popups, peeks and persistent floating panes including their drop shadow, menus, dialogs, help, settings, the update modal, the machines popup, the mobile switcher, notices and notification toasts, the copy feedback card, the mode bar, the link-hover bar, selections, copy-mode search highlights and the copy cursor. Each placement splits at cell boundaries into the rectangles the overlay does not touch and keeps showing there; cropping and restoring never re-upload pixels. When cropping one frame would add more than 32 extra pieces, every image the overlays touch is hidden whole for that frame instead of splitting further. The file preview's own image is not cropped by its own modal, while overlays painted above it crop it like any other image. Images inside popup, peek and floating pane terminals remain unrendered, a documented limitation unchanged by this feature (#147).
-- hc-tui probes the host terminal for kitty graphics support at startup: an APC
+- blood-tui probes the host terminal for kitty graphics support at startup: an APC
   `ESC_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA ESC\` probe goes out right before the
   primary-DA canary of the capability query, and inline images reach the host
   only after its `ESC_Gi=31;OK ESC\` answer. Without support (or before the
@@ -154,11 +154,11 @@ All notable changes to hc-tui are documented here. The format follows
   programs see the same verdict: a positive probe starts advertising image
   support on panes already open, and a negative or unanswered probe leaves
   them answering as terminals without image support.
-- hc-tui only: external programs can focus a terminal, space/tab, or 1-based sidebar agent by writing a `schema: 1` request with a unique `id` to the connected core's `hc-tui-focus` document (`doc.set`, e.g. `{"schema": 1, "id": "req-1", "target": {"terminal": "t7"}}`, `{"space": "acme-shop", "tab": "tests"}`, or `{"index": 3}`) (#157):
-  - `hc-tui` watches `hc-tui-focus` on the connected core only (`machine: None`), stays strictly read-only on it, and moves all connected viewers silently.
+- blood-tui only: external programs can focus a terminal, space/tab, or 1-based sidebar agent by writing a `schema: 1` request with a unique `id` to the connected core's `blood-tui-focus` document (`doc.set`, e.g. `{"schema": 1, "id": "req-1", "target": {"terminal": "t7"}}`, `{"space": "acme-shop", "tab": "tests"}`, or `{"index": 3}`) (#157):
+  - `blood-tui` watches `blood-tui-focus` on the connected core only (`machine: None`), stays strictly read-only on it, and moves all connected viewers silently.
   - Startup documents and core changes are recorded as baselines without moving focus, `last_applied_id` survives reconnects, and requests are dropped while `keyboard_locked`, outside Normal mode, during an armed prefix chord, or while an overlay/modal is open.
-- hc-tui only: a `status_message` token for `[ui.sidebar.agents]` rows shows the agent's reported status message, for example `2 shells still running`, or the task title while Claude Code works. It is placed and styled like `agent` and `terminal_title`, drops out when there is no message, and shows one line of plain text: the first line with a visible character, with escape sequences (7-bit and 8-bit) and control characters removed. Only the first 4 KiB of a message is read.
-- hc-tui only: `[ui] agent_row_status_message = true` adds that token after the app name on the default agent rows. Custom `[ui.sidebar.agents]` rows are not changed and show the message through the token. With `compact_sidebar` it ends the single-line row.
+- blood-tui only: a `status_message` token for `[ui.sidebar.agents]` rows shows the agent's reported status message, for example `2 shells still running`, or the task title while Claude Code works. It is placed and styled like `agent` and `terminal_title`, drops out when there is no message, and shows one line of plain text: the first line with a visible character, with escape sequences (7-bit and 8-bit) and control characters removed. Only the first 4 KiB of a message is read.
+- blood-tui only: `[ui] agent_row_status_message = true` adds that token after the app name on the default agent rows. Custom `[ui.sidebar.agents]` rows are not changed and show the message through the token. With `compact_sidebar` it ends the single-line row.
 
 ### Fixed
 
@@ -178,23 +178,23 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: `[ui] workspace_tab_rows = true` lists each workspace's tabs under it in the expanded sidebar, each with its own status icon, and under a tab with two or more agents one row per agent. Clicking a row focuses that tab or agent, on local and remote machines. In the workspace you are in, the grey focus background marks the focused tab or agent row instead of the workspace row (#143, #152).
+- blood-tui only: `[ui] workspace_tab_rows = true` lists each workspace's tabs under it in the expanded sidebar, each with its own status icon, and under a tab with two or more agents one row per agent. Clicking a row focuses that tab or agent, on local and remote machines. In the workspace you are in, the grey focus background marks the focused tab or agent row instead of the workspace row (#143, #152).
 
 ### Fixed
 
-- A Claude Code agent on a remote machine now shows `◌ waiting` even when hc-tui started while that machine was unreachable. A failed home lookup was remembered until restart, so the agent stayed `working`. It is now retried every 30 seconds (#160).
+- A Claude Code agent on a remote machine now shows `◌ waiting` even when blood-tui started while that machine was unreachable. A failed home lookup was remembered until restart, so the agent stayed `working`. It is now retried every 30 seconds (#160).
 
 ## 0.1.44 — 2026-12-17
 
 ### Added
 
-- hc-tui only: Quick Preview now supports clicking audio file links (`.mp3`, `.wav`, `.ogg`, `.flac`) across local and remote machines, decoding in pure Rust (`symphonia`) to display format, sample rate, channel layout, duration, file size, a live waveform, and a scrubbable progress bar, with host playback (`pw-play`, `paplay`, `ffplay`, `play`, `aplay` on Linux; `afplay` on macOS), `Space`/`p` play-pause, `Left`/`Right`/`h`/`l` seek (±5s, `Shift`/`H`/`L` ±15s), click-to-seek, `r`/`0` replay, and deterministic stop/temp-file cleanup on close.
+- blood-tui only: Quick Preview now supports clicking audio file links (`.mp3`, `.wav`, `.ogg`, `.flac`) across local and remote machines, decoding in pure Rust (`symphonia`) to display format, sample rate, channel layout, duration, file size, a live waveform, and a scrubbable progress bar, with host playback (`pw-play`, `paplay`, `ffplay`, `play`, `aplay` on Linux; `afplay` on macOS), `Space`/`p` play-pause, `Left`/`Right`/`h`/`l` seek (±5s, `Shift`/`H`/`L` ±15s), click-to-seek, `r`/`0` replay, and deterministic stop/temp-file cleanup on close.
 
 ## 0.1.43 — 2026-12-17
 
 ### Added
 
-- hc-tui only: Quick Preview now renders clicked raster image links (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`) across local and remote machines, displaying format, dimensions, and file size with full-resolution Kitty graphics when `[terminal] kitty_graphics = true` (and a 24-bit TrueColor half-block fallback otherwise).
+- blood-tui only: Quick Preview now renders clicked raster image links (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`) across local and remote machines, displaying format, dimensions, and file size with full-resolution Kitty graphics when `[terminal] kitty_graphics = true` (and a 24-bit TrueColor half-block fallback otherwise).
 
 ### Fixed
 
@@ -204,15 +204,15 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- hc-tui only: `Ctrl+Left-Click` (or `Super+Left-Click`) on OSC 8 `file://` URIs and plain-text file paths (with optional `:line`, `:line:col`, `:start-end`, or `#Lstart[-Lend]` suffixes, including soft-wrapped lines) opens a built-in read-only **Quick Preview** modal instead of ignoring file links or passing them to `xdg-open`/`open`. Files are read asynchronously from the clicked pane's machine via `file.read` (with bounded `machine.exec` fallback), auto-scroll and highlight target lines/ranges, support in-preview search (`/` / `n` / `N`), horizontal pan (`h`/`l`), copying the resolved path (`c`), launching `$EDITOR` at line in an ephemeral popup on the target machine (`e`), and running an optional parameterized `[ui] file_link_opener` (`o`). Holding `Ctrl`/`Super` over a link displays a zero-overhead bottom-row target hint, and `[ui] file_link_action` (`"preview"` default, `"editor"`, or `"external"`) configures the click default.
-- hc-tui only: `n` on a machine row in the machines popup (`prefix+m`) creates a new workspace — a terminal — on that machine, like the machine menu's `New workspace`. It works on Local and online machines; on a machine that is not online, `Enter` (log in) remains the way in. The hint line of the popup names it (`n workspace`) (#146).
+- blood-tui only: `Ctrl+Left-Click` (or `Super+Left-Click`) on OSC 8 `file://` URIs and plain-text file paths (with optional `:line`, `:line:col`, `:start-end`, or `#Lstart[-Lend]` suffixes, including soft-wrapped lines) opens a built-in read-only **Quick Preview** modal instead of ignoring file links or passing them to `xdg-open`/`open`. Files are read asynchronously from the clicked pane's machine via `file.read` (with bounded `machine.exec` fallback), auto-scroll and highlight target lines/ranges, support in-preview search (`/` / `n` / `N`), horizontal pan (`h`/`l`), copying the resolved path (`c`), launching `$EDITOR` at line in an ephemeral popup on the target machine (`e`), and running an optional parameterized `[ui] file_link_opener` (`o`). Holding `Ctrl`/`Super` over a link displays a zero-overhead bottom-row target hint, and `[ui] file_link_action` (`"preview"` default, `"editor"`, or `"external"`) configures the click default.
+- blood-tui only: `n` on a machine row in the machines popup (`prefix+m`) creates a new workspace — a terminal — on that machine, like the machine menu's `New workspace`. It works on Local and online machines; on a machine that is not online, `Enter` (log in) remains the way in. The hint line of the popup names it (`n workspace`) (#146).
 - Show the workspace's ahead/behind counts (`↑N ↓M`) in the spaces sidebar on official `hc`, read through `machine.exec` with `git rev-list --left-right --count HEAD...@{upstream}` next to the branch probe, as the Herdr app does. A detached HEAD, no upstream or a failed command leaves the counts blank and keeps the branch (#141).
 
 ## 0.1.41 — 2026-12-17
 
 ### Added
 
-- `hc-tui --skill` prints an Agent Skill manual for coding agents that run in an hc terminal: what hc-tui is, which commands are safe, where a terminal is placed, how to run a team of agents in one space with a worktree each, and how to change the config. It never connects to a core. The same file, `skills/hc-tui/SKILL.md`, is the installable skill (#154, #155).
+- `blood-tui --skill` prints an Agent Skill manual for coding agents that run in an hc terminal: what blood-tui is, which commands are safe, where a terminal is placed, how to run a team of agents in one space with a worktree each, and how to change the config. It never connects to a core. The same file, `skills/blood-tui/SKILL.md`, is the installable skill (#154, #155).
 
 ### Fixed
 
@@ -232,7 +232,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 - A pane no longer claims to support images. Its VT answered a kitty graphics query with `OK` and kept the picture, so programs sent images that never appeared. It now stores none and answers as a terminal without image support, so programs fall back to text (#151).
 - The navigator's `w` (`working`) filter now lists agents shown as `◌ waiting`. They matched no filter before (#150).
-- A Claude Code agent whose turn is over but whose background shells, monitors or sub agents still run now shows `◌ waiting` instead of `working`, also when a background task record is the most urgent one. Claude keeps reporting `working` in that case; hc-tui reads its session file, which says `shell`, on local and remote machines. A new turn shows `working` again within a few seconds, about a second after its message changes, and a changing shell count never blinks `working`. Blocked still wins, a working agent in the same tab still sets the tab and workspace dot, and no notification fires (#150).
+- A Claude Code agent whose turn is over but whose background shells, monitors or sub agents still run now shows `◌ waiting` instead of `working`, also when a background task record is the most urgent one. Claude keeps reporting `working` in that case; blood-tui reads its session file, which says `shell`, on local and remote machines. A new turn shows `working` again within a few seconds, about a second after its message changes, and a changing shell count never blinks `working`. Blocked still wins, a working agent in the same tab still sets the tab and workspace dot, and no notification fires (#150).
 
 ## 0.1.39 — 2026-12-16
 
@@ -244,7 +244,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Added
 
-- Collapsed machine sections in the sidebar now persist per endpoint under `$XDG_STATE_HOME/hc-tui/client-shell/`, matching the official Herdr app.
+- Collapsed machine sections in the sidebar now persist per endpoint under `$XDG_STATE_HOME/blood-tui/client-shell/`, matching the official Herdr app.
 
 ### Fixed
 
@@ -258,25 +258,25 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Fixed
 
-- The terminal size ownership warning no longer flashes during split drags, including on remote panes. It waits until core has reported every size hc-tui requested (#148).
+- The terminal size ownership warning no longer flashes during split drags, including on remote panes. It waits until core has reported every size blood-tui requested (#148).
 
 ## 0.1.36 — 2026-12-15
 
 ### Fixed
 
-- Refuse to start `hc-tui` inside a terminal of the core it would connect to. The inner client rendered the pane it ran in and fought the outer client for its size, and the chain never ended. `--remote`, another `--session` and `HC_TUI_ALLOW_NESTED=1` still start (#140).
+- Refuse to start `blood-tui` inside a terminal of the core it would connect to. The inner client rendered the pane it ran in and fought the outer client for its size, and the chain never ended. `--remote`, another `--session` and `BLOOD_TUI_ALLOW_NESTED=1` still start (#140).
 - Split-border drags recover from stale panes in the saved layout once core confirms their terminals are gone. A live split added by another client is preserved (#128, #138).
 
 ## 0.1.35 — 2026-12-15
 
 ### Added
 
-- hc-tui only: a machines popup on `prefix+m` (`keys.machines`) lists every machine with its live state. `Enter` or a click on a remote machine that is not online runs `hc machine login`, which also connects it, in a popup terminal on the core's machine; a failed login stays on screen until `Enter`. The terminal spans the window so a login URL stays on one line and can be copied. This covers machines that `hc` reports as unreachable while ssh waits for you, as with Tailscale SSH check mode. Machines added with `--via` are connected directly (#130).
-- hc-tui only: the right-click menu of a remote machine that is not online and was not added with `--via` has a `Log in` item, which does what `Enter` does on it in the machines popup without opening the popup. Neither offers a login while hc-tui's own link to the core is down (#130).
+- blood-tui only: a machines popup on `prefix+m` (`keys.machines`) lists every machine with its live state. `Enter` or a click on a remote machine that is not online runs `hc machine login`, which also connects it, in a popup terminal on the core's machine; a failed login stays on screen until `Enter`. The terminal spans the window so a login URL stays on one line and can be copied. This covers machines that `hc` reports as unreachable while ssh waits for you, as with Tailscale SSH check mode. Machines added with `--via` are connected directly (#130).
+- blood-tui only: the right-click menu of a remote machine that is not online and was not added with `--via` has a `Log in` item, which does what `Enter` does on it in the machines popup without opening the popup. Neither offers a login while blood-tui's own link to the core is down (#130).
 
 ### Changed
 
-- hc-tui only: a remote machine that is down now shows its state in the sidebar, for example `! needs login` or `· unreachable` in grey, instead of `! error` (#130).
+- blood-tui only: a remote machine that is down now shows its state in the sidebar, for example `! needs login` or `· unreachable` in grey, instead of `! error` (#130).
 
 ### Fixed
 
@@ -302,11 +302,11 @@ All notable changes to hc-tui are documented here. The format follows
 
 ### Changed
 
-- Align official `hc` compatibility and the pinned integration test core build to `v0.1.23` (`d2148434`), hardening nested autostart by clearing inherited `OSC7577_TOKEN`, creating scratch test state directories with mode `0700` on Unix, adding an `hc-vt` relay reconnect-notice overwrite regression test, and updating the README, compatibility/integration docs, and tested-version page badge (#122).
+- Align official `hc` compatibility and the pinned integration test core build to `v0.1.23` (`d2148434`), hardening nested autostart by clearing inherited `OSC7577_TOKEN`, creating scratch test state directories with mode `0700` on Unix, adding an `blood-vt` relay reconnect-notice overwrite regression test, and updating the README, compatibility/integration docs, and tested-version page badge (#122).
 
 ### Fixed
 
-- Apply terminal `status_ms` updates on incremental status events in `hc-proto` inventory tracking (`null` clears to `None`, omitted keys from older cores preserve the prior timestamp) (#121).
+- Apply terminal `status_ms` updates on incremental status events in `blood-proto` inventory tracking (`null` clears to `None`, omitted keys from older cores preserve the prior timestamp) (#121).
 - Keep a workspace's automatic label instead of marking it user-renamed when confirming the workspace rename dialog without changing its text (#123).
 - Tighten opaque generated space-id display fallback and workspace promotion seeding while preserving raw fallback names for truly folderless unadopted spaces without repository facts and keeping existing explicit custom labels untouched (#124).
 - Queue an immediate machine-list-only watcher refresh when `machine.connect` succeeds on the currently viewed core, clearing the sidebar delay without waiting for the next heartbeat, re-fetching watched documents, or altering other `machine.*` outcomes (#125).
@@ -338,7 +338,7 @@ All notable changes to hc-tui are documented here. The format follows
   placeholder `host-a: reconnecting. Select a connected machine.` instead of a blank pane. The
   local machine never shows either.
 - On official `hc`, which has no `repository_facts`, the sidebar shows each workspace's Git branch, like the
-  Herdr app: hc-tui runs a read-only `git rev-parse` in the terminal's folder through the core's `machine.exec`, on
+  Herdr app: blood-tui runs a read-only `git rev-parse` in the terminal's folder through the core's `machine.exec`, on
   the terminal's own machine. It asks again when the folder changes, when a command or an agent's turn ends, and
   once a minute. Detached HEAD, a folder that is not a repo and any failure, exec denied included, leave the branch
   blank. Like the Herdr app, a terminal on the core's own machine in your home folder shows no branch (not with
@@ -366,8 +366,8 @@ All notable changes to hc-tui are documented here. The format follows
 ### Added
 
 - `machine = "local"` now also works on a non-persistent `popup` command: it runs on the machine running the
-  connected core. With `hc-tui --remote`, this is the SSH/core host, not the computer running the hc-tui client.
-  The `HC_FOCUSED_*` variables still describe the focused pane (hc-tui only).
+  connected core. With `blood-tui --remote`, this is the SSH/core host, not the computer running the blood-tui client.
+  The `BLOOD_TUI_FOCUSED_*` variables still describe the focused pane (blood-tui only).
 
 ## 0.1.25 — 2026-12-02
 
@@ -414,9 +414,9 @@ All notable changes to hc-tui are documented here. The format follows
 
 - The README and the project page show 0.1.22, with new screenshots and animations.
 - Public install and status docs match the v0.1.22 release: official `hc`
-  0.1.22 is the tested build, mise `github:followcat/hc-tui` is listed as an
+  0.1.22 is the tested build, mise `github:Walkercito/blood-tui` is listed as an
   install path, and Homebrew upgrade commands are no longer shown as if core
-  or cask shipped hc-tui.
+  or cask shipped blood-tui.
 
 ### Fixed
 
@@ -438,19 +438,19 @@ All notable changes to hc-tui are documented here. The format follows
 ### Added
 
 - Custom commands (`[[keys.command]]`: Popup, pane and shell commands, and
-  persistent floats) get `HC_FOCUSED_TERMINAL`, `HC_FOCUSED_MACHINE`,
-  `HC_FOCUSED_SPACE` and `HC_FOCUSED_TAB`: the terminal that had focus when
+  persistent floats) get `BLOOD_TUI_FOCUSED_TERMINAL`, `BLOOD_TUI_FOCUSED_MACHINE`,
+  `BLOOD_TUI_FOCUSED_SPACE` and `BLOOD_TUI_FOCUSED_TAB`: the terminal that had focus when
   the key was pressed. Unset when nothing is focused. A `shell` command gets
   them only if it mentions them, and then needs a POSIX shell on its machine.
   See docs/keys.md.
 - `[[keys.command]]` `machine = "local"` (default `"focused"`): a `shell`
   command runs on this computer instead of the focused pane's machine.
-  `HC_FOCUSED_TERMINAL` and `HC_FOCUSED_MACHINE` still name the focused pane.
+  `BLOOD_TUI_FOCUSED_TERMINAL` and `BLOOD_TUI_FOCUSED_MACHINE` still name the focused pane.
   Other types ignore it with a diagnostic.
 
 ### Fixed
 
-- **Persistent floats keep their configured size across restarts and config reloads.** Adopted floats look up `hc-tui.command` in `[[keys.command]]` on adoption, show, hide, and host resize (falling back to the stored or default size only when no binding matches), so an `80%` float stays `80%` instead of collapsing to half the pane.
+- **Persistent floats keep their configured size across restarts and config reloads.** Adopted floats look up `blood-tui.command` in `[[keys.command]]` on adoption, show, hide, and host resize (falling back to the stored or default size only when no binding matches), so an `80%` float stays `80%` instead of collapsing to half the pane.
 
 ## 0.1.20 — 2026-11-25
 
@@ -517,7 +517,7 @@ All notable changes to hc-tui are documented here. The format follows
 - Child terminals ended because their parent closed (`reason = "killed"` with
   `ended_by.by = "die_with_parent"`) are now auto-reaped alongside normal exited
   terminals, while manual `terminal.kill` records stay untouched. (#56)
-- `hc-proto` now treats document-only `events.subscribe` streams (non-empty
+- `blood-proto` now treats document-only `events.subscribe` streams (non-empty
   `docs` without a terminal filter, which receive empty terminal snapshots and
   omit terminal events in `hc` 0.1.22) as filtered so sequence gaps and
   heartbeats do not trigger false resyncs.
@@ -528,7 +528,7 @@ All notable changes to hc-tui are documented here. The format follows
 
 - The test suites now create their temporary directories through a `TestDir`
   guard that removes the directory when the test ends, including while a
-  panicking test unwinds; 30 sites in hc-tui and 4 in hc-proto use it. CI runs
+  panicking test unwinds; 30 sites in blood-tui and 4 in blood-proto use it. CI runs
   the workspace tests through `scripts/check-test-tmp.sh`, which points
   `TMPDIR` at a fresh directory and fails the run when the tests leave files
   behind. There is no behaviour change for users.
@@ -592,7 +592,7 @@ All notable changes to hc-tui are documented here. The format follows
   (`terminal.put_begin` / `put_chunk` / `put_finish`, `put_abort` on failure,
   64 KiB per piece) when the core advertises `put_chunks`; a core without it —
   and any terminal on another machine — keeps one `terminal.put`.
-- `hc-proto` models `events.subscribe`'s `docs` (named documents, a trailing
+- `blood-proto` models `events.subscribe`'s `docs` (named documents, a trailing
   `*` is a prefix) and keeps the watcher's document subscription list in one
   place (`WatchParams::doc_patterns`) for forks such as backlot.
 

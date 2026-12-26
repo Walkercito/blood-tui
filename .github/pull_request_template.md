@@ -6,7 +6,7 @@
 
 - [ ] Herdr TUI parity. Reference behaviour:
 - [ ] hc concept, following the Herdr app. Reference behaviour:
-- [ ] hc-tui addition. Zero-config default behaviour (and why any new setting is unavoidable):
+- [ ] blood-tui addition. Zero-config default behaviour (and why any new setting is unavoidable):
 - [ ] Fix. Does it change default behaviour beyond the bug? yes / no
 
 ## Checks

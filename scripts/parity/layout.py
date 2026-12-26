@@ -105,7 +105,7 @@ def run(args,size,binary):
         foreign={'spaces':[{'id':'work','name':'work','folder':str(core.cwd),'tabs':[{'id':'main','name':'main','root':{'type':'block','content':{'terminal':terminal}}}]}]}
         core.rpc('doc.set',{'name':'herdr-app','version':0,'value':foreign})
         reference=Reference(binary,args.config,out,cwd=fixture)
-        for owner,executable in [(reference,binary),(core,args.hc_tui)]:
+        for owner,executable in [(reference,binary),(core,args.blood_tui)]:
             owner.ui=Pty([str(executable),'--session',owner.session],owner.env,owner.cwd,*size,cell_px=(10,20))
             owner.ui.keyboard_flags_reply=7;owner.ui.sgr_pixel_mouse_reply=2
             owner.initial_size=size;owner.resizes=[]
@@ -123,7 +123,7 @@ def run(args,size,binary):
             return {'layout':reference.cli('pane','layout'),'tabs':reference.cli('tab','list')}
         def mutate(sequence):
             nonlocal pending_mutation
-            pending_mutation=(core.rpc('doc.get',{'name':'hc-tui'})['version'],source_state())
+            pending_mutation=(core.rpc('doc.get',{'name':'blood-tui'})['version'],source_state())
             send(sequence)
         def action(name):
             if name in {'split_vertical','split_horizontal','focus_pane_left','focus_pane_right','swap_pane_left','zoom','previous_tab','next_tab','close_tab','close_pane','cycle_pane_next','cycle_pane_previous','last_pane','move_tab_previous','move_tab_next'}:mutate(binding(config,name))
@@ -142,7 +142,7 @@ def run(args,size,binary):
             exact_inputs()
             if geometry and pending_mutation:
                 version,previous=pending_mutation;deadline=time.monotonic()+8
-                while core.rpc('doc.get',{'name':'hc-tui'})['version']<=version or source_state()==previous:
+                while core.rpc('doc.get',{'name':'blood-tui'})['version']<=version or source_state()==previous:
                     for owner in owners:owner.ui.read(.03)
                     assert time.monotonic()<deadline,'layout mutation did not finish on both runtimes'
             pending_mutation=None
@@ -241,16 +241,16 @@ def run(args,size,binary):
             assert len(inventory(owner))==3
         compare('locked-prefix',('gamma',))
         send(b'\x07');compare('unlock',('gamma',))
-        # Two real hc-tui processes, same owned core. Fake-core tests force
+        # Two real blood-tui processes, same owned core. Fake-core tests force
         # conflicts deterministically; here simultaneous edits must converge.
         from types import SimpleNamespace
         second=SimpleNamespace(kind='core-second',out=out,initial_size=size,resizes=[])
-        second.ui=Pty([str(args.hc_tui),'--session',core.session],core.env,core.cwd,*size,cell_px=(10,20))
+        second.ui=Pty([str(args.blood_tui),'--session',core.session],core.env,core.cwd,*size,cell_px=(10,20))
         second.ui.keyboard_flags_reply=7;second.ui.sgr_pixel_mouse_reply=2
         deadline=time.monotonic()+8
         while 'fixture gamma' not in text(checkpoint(second,'second-ready',size,args.decoder)):
             assert time.monotonic()<deadline,'second client readiness'
-        before=core.rpc('doc.get',{'name':'hc-tui'})['version']
+        before=core.rpc('doc.get',{'name':'blood-tui'})['version']
         for owner in (core,second):owner.ui.send(binding(config,'rename_tab'))
         for owner in (core,second):
             deadline=time.monotonic()+5
@@ -259,7 +259,7 @@ def run(args,size,binary):
         core.ui.send(b'\x03shared-a\r');second.ui.send(b'\x03shared-b\r')
         deadline=time.monotonic()+8
         while True:
-            stored=core.rpc('doc.get',{'name':'hc-tui'})
+            stored=core.rpc('doc.get',{'name':'blood-tui'})
             labels=[t.get('name') for t in stored['value']['tabs'].values()]
             chosen=next((v for v in labels if v in ('shared-a','shared-b')),None)
             a=checkpoint(core,'shared-final',size,args.decoder)

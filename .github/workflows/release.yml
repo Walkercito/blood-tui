@@ -41,20 +41,20 @@ jobs:
       - uses: actions/cache@v4
         id: zig-cache
         with:
-          path: ${{ runner.temp }}/hc-tui-zig-0.16.0
+          path: ${{ runner.temp }}/blood-tui-zig-0.16.0
           key: zig-0.16.0-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/install-zig.sh') }}
       - name: Install Zig 0.16.0
         if: steps.zig-cache.outputs.cache-hit != 'true'
-        run: tools/install-zig.sh "${{ runner.temp }}/hc-tui-zig-0.16.0"
+        run: tools/install-zig.sh "${{ runner.temp }}/blood-tui-zig-0.16.0"
       - name: Add Zig to PATH
-        run: echo "${{ runner.temp }}/hc-tui-zig-0.16.0" >> "$GITHUB_PATH"
+        run: echo "${{ runner.temp }}/blood-tui-zig-0.16.0" >> "$GITHUB_PATH"
       - name: Check Zig version
         run: test "$(zig version)" = "0.16.0"
       - uses: ./.github/actions/zig-deps
         with:
           zig-target: ${{ matrix.ztarget }}
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build --release --target ${{ matrix.target }} -p hc-tui
+      - run: cargo build --release --target ${{ matrix.target }} -p blood-tui
       # Static proof for musl, a run where the runner executes the
       # build's own architecture. Cross targets get `file` only.
       - name: Check binary
@@ -62,7 +62,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -eu
-          b=target/$TARGET/release/hc-tui
+          b=target/$TARGET/release/blood-tui
           file "$b"
           case "$TARGET" in
             *-musl)
@@ -86,15 +86,15 @@ jobs:
             v*) ver=${GITHUB_REF_NAME#v} ;;
             *) ver=0.0.0-pr ;;
           esac
-          stage=hc-tui-$ver-$TARGET
+          stage=blood-tui-$ver-$TARGET
           mkdir -p "$stage"
-          cp "target/$TARGET/release/hc-tui" "$stage/hc-tui"
+          cp "target/$TARGET/release/blood-tui" "$stage/blood-tui"
           cp LICENSE NOTICE dist/README.md "$stage/"
-          tar -czf "hc-tui-$ver-$TARGET.tar.gz" -C "$stage" .
+          tar -czf "blood-tui-$ver-$TARGET.tar.gz" -C "$stage" .
       - uses: actions/upload-artifact@v4
         with:
           name: dist-${{ matrix.target }}
-          path: hc-tui-*.tar.gz
+          path: blood-tui-*.tar.gz
           if-no-files-found: error
 
   release:
@@ -124,8 +124,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >
           gh release create "$GITHUB_REF_NAME" --draft
-          --title "hc-tui $GITHUB_REF_NAME"
+          --title "blood-tui $GITHUB_REF_NAME"
           --notes "Install: sh scripts/install.sh, or fetch an archive
           and verify it against sha256sums.txt. See
-          https://github.com/followcat/hc-tui#install"
+          https://github.com/Walkercito/blood-tui#install"
           dist/*.tar.gz dist/install.sh dist/sha256sums.txt

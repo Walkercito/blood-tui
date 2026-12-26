@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the pinned herdr-core used by the opt-in real-core suite
-# (crates/hc-proto/tests/integration.rs).
+# (crates/blood-proto/tests/integration.rs).
 #
 # Fetches the exact public core commit and its pinned Ghostty submodule
 # as source archives, builds with Zig 0.16.0 (official release, sha256
@@ -70,4 +70,4 @@ ZIG="$PWD/$ZIG_DIR/zig" \
     cargo build --locked --release -p herdr-core \
     --manifest-path "$SRC/Cargo.toml" --target-dir "$OUT/build"
 cp "$OUT/build/release/herdr-core" "$OUT/herdr-core"
-echo "HC_TUI_TEST_CORE=$PWD/$OUT/herdr-core"
+echo "BLOOD_TUI_TEST_CORE=$PWD/$OUT/herdr-core"

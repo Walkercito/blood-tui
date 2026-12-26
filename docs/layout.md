@@ -1,13 +1,13 @@
 # Shared structure and layout
 
-Structure is resolved per machine from the read-only `herdr-app` document,
-then `herdr.space`/`herdr.tab` terminal labels, then cwd. Foreign versions and
+Structure is resolved per machine from the read-only `blood-app` document,
+then `blood.space`/`blood.tab` terminal labels, then cwd. Foreign versions and
 unknown fields are tolerated; unsupported mod content is ignored individually.
 Floating terminals retain their space/tab membership and are tiled in the TUI.
 Raw length-prefixed identities keep display truncation and punctuation out of
 identity. Remote addresses and document keys retain their machine qualification.
 
-Only the connected core's `hc-tui` document is written. Schema 1 stores terminal
+Only the connected core's `blood-tui` document is written. Schema 1 stores terminal
 address trees, focus/previous focus, zoom, tab names/order, active tabs, closed
 incarnations, adoption agreements and the workspace order of each machine
 (`spaces`: machine name, empty for the local one, to a list of workspace ids).
@@ -36,9 +36,9 @@ never removed from `spaces`. A list grows by one id for each workspace that was
 open during some move on its machine and one for each promotion, with no upper
 bound; ids without a workspace are ignored for display.
 
-**External focus requests (hc-tui only).** A program in the session can move
+**External focus requests (blood-tui only).** A program in the session can move
 focus by writing a `schema: 1` request with a new, non-empty string `id` to the
-connected core's `hc-tui-focus` document (`doc.set`). `hc-tui` watches that
+connected core's `blood-tui-focus` document (`doc.set`). `blood-tui` watches that
 document on the connected core only (`machine: None`), never writes it, and
 does nothing until a request with a new `id` arrives:
 
@@ -62,41 +62,41 @@ does nothing until a request with a new `id` arrives:
     inside `target` wins. A `machine` that contradicts a full address
     (`"machine": "host-b"` with `"host-a/t7"`) rejects the request.
 - **Popup-originated requests (`from`, optional):** top-level `"from"` names
-  the terminal sending the request (`$HC_TERMINAL_ID` on the local core, or
+  the terminal sending the request (`$BC_TERMINAL_ID` on the local core, or
   `"host-a/t42"` when running on a remote machine). When `"from"` matches the
   currently open popup's terminal address — and no other blocker is active —
-  `hc-tui` allows the request once its target resolves, closes an ephemeral
+  `blood-tui` allows the request once its target resolves, closes an ephemeral
   popup (or hides a persistent float without auto-restoring it on tab return),
   and moves focus immediately without waiting for the popup process to exit.
   Requests without a matching `"from"` are still dropped while any popup is
   open.
-- **Viewers:** every `hc-tui` connected to that core follows, silently.
+- **Viewers:** every `blood-tui` connected to that core follows, silently.
 - **Dropped, never deferred:** a request whose target is not in the view when it
   arrives, and any request that arrives while the keyboard is locked, outside
   Normal mode, during an armed prefix chord, or while a dialog, overlay,
   unmatched popup, peek or menu is open. Its `id` still counts as seen, so it
   never replays.
-- **Startup and reconnects:** a request already stored when `hc-tui` starts, or
+- **Startup and reconnects:** a request already stored when `blood-tui` starts, or
   when it switches to a different core, becomes the baseline and is not applied.
   The last applied `id` survives reconnects to the same core.
 
-Creating a tab or split uses `terminal.run`, with `herdr.space`, `herdr.tab`
-and `herdr.seen=0` labels. Opaque label identities for cwd-only groups are
+Creating a tab or split uses `terminal.run`, with `blood.space`, `blood.tab`
+and `blood.seen=0` labels. Opaque label identities for cwd-only groups are
 agreed by CAS before promotion. Concurrent clients reuse that agreement;
 old layout keys redirect to the adopted identities. Names and existing label
-fields are preserved. The foreign `herdr-app` document is never rewritten by
-default; when `[experimental] register_herdr_app_terminals = true` (hc-tui only,
+fields are preserved. The foreign `blood-app` document is never rewritten by
+default; when `[experimental] register_blood_app_terminals = true` (blood-tui only,
 default `false`), newly created workspaces and single-terminal tabs are also
-surgically registered in the target machine's `herdr-app` document via CAS
+surgically registered in the target machine's `blood-app` document via CAS
 `doc.set`, preserving all unknown fields and leaving splits, renames, and
 temporary panes untouched.
 Placement and method/schema compatibility are checked before spawning.
 
-**Terminal ID display (hc-tui only).** With `[ui] show_terminal_id = true`
-(opt-in, default `false`, live-reloaded), `hc-tui` renders each pane's
-machine-local `hc` terminal ID (`$HC_TERMINAL_ID`, stripping any `<machine>/`
+**Terminal ID display (blood-tui only).** With `[ui] show_terminal_id = true`
+(opt-in, default `false`, live-reloaded), `blood-tui` renders each pane's
+machine-local `bc` terminal ID (`$BC_TERMINAL_ID`, stripping any `<machine>/`
 prefix such as `host-b/t3p` to `t3p`) purely in client chrome without writing
-`herdr.title` or issuing extra RPC calls:
+`blood.title` or issuing extra RPC calls:
 - **Single-pane tabs:** the desktop tab bar appends `·(<id>)` to the rendered
   tab label (for example `zsh·(t1)`, or `zsh·(t1) Z` when zoomed) while keeping
   the stored tab name clean for `rename tab` and without duplicating the ID on
@@ -108,7 +108,7 @@ prefix such as `host-b/t3p` to `t3p`) purely in client chrome without writing
   visible top border wider than 4 cells—across desktop, mobile, and
   hidden-tab-bar layouts, including zoomed multi-pane tabs—shows `<id>` when it
   has no border label or `<title>·(<id>)` (for example `fix login·(t3p)`) when a
-  manual `herdr.title`, OSC 7501 status title, or agent border label is present.
+  manual `blood.title`, OSC 7501 status title, or agent border label is present.
   Panes without a top border (`ui.pane_borders = "off"`, or top-row panes under
   `ui.pane_outer_borders = false`) and panes with `width <= 4` omit border IDs
   rather than overwriting terminal viewport cells.
@@ -121,7 +121,7 @@ prefix such as `host-b/t3p` to `t3p`) purely in client chrome without writing
   machine-local ID (`t3p`), commands issued from the local core against a remote
   terminal combine the workspace's machine name from the sidebar heading as
   `<machine>/<id>` (for example `host-b/t3p`; full addresses are also available
-  from `hc ls` and, when popup size and label lengths permit, the configurable
+  from `bc ls` and, when popup size and label lengths permit, the configurable
   `[keys] goto` jump navigator, default `prefix+g`).
 
 The [default workspace](parity.md) of an empty core is created by one client.

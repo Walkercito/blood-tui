@@ -1,27 +1,27 @@
 #!/bin/sh
-# hc-tui installer: picks the release archive for this platform,
+# blood-tui installer: picks the release archive for this platform,
 # verifies it against the release's sha256sums.txt, and installs the
 # binary — nothing is written to the install dir before the checksum
 # matches.
 #
 #   sh install.sh                 # latest release
-#   HC_TUI_VERSION=v0.2.0 sh install.sh
-#   HC_TUI_INSTALL_DIR=~/bin sh install.sh
+#   BLOOD_TUI_VERSION=v0.2.0 sh install.sh
+#   BLOOD_TUI_INSTALL_DIR=~/bin sh install.sh
 #
-# When no hc core is found (on PATH, in the install dir, or in
-# ~/.local/bin) the official hc installer runs next.
-# HC_TUI_SKIP_CORE=1 skips that step.
+# When no bc core is found (on PATH, in the install dir, or in
+# ~/.local/bin) the blood-core installer runs next.
+# BLOOD_TUI_SKIP_CORE=1 skips that step.
 #
-# HC_TUI_REPO (default followcat/hc-tui), HC_TUI_BASE_URL (default the
-# repo's GitHub releases URL) and HC_TUI_CORE_URL (default the official
+# BLOOD_TUI_REPO (default Walkercito/blood-tui), BLOOD_TUI_BASE_URL (default the
+# repo's GitHub releases URL) and BLOOD_TUI_CORE_URL (default the official
 # core installer URL) exist for mirrors and tests — the public install
 # paths are always HTTPS.
 set -eu
 
-REPO=${HC_TUI_REPO:-followcat/hc-tui}
-BASE_URL=${HC_TUI_BASE_URL:-https://github.com/$REPO/releases}
-INSTALL_DIR=${HC_TUI_INSTALL_DIR:-${HOME:?set HOME or HC_TUI_INSTALL_DIR}/.local/bin}
-CORE_URL=${HC_TUI_CORE_URL:-https://releases.herdr.dev/core/install.sh}
+REPO=${BLOOD_TUI_REPO:-Walkercito/blood-tui}
+BASE_URL=${BLOOD_TUI_BASE_URL:-https://github.com/$REPO/releases}
+INSTALL_DIR=${BLOOD_TUI_INSTALL_DIR:-${HOME:?set HOME or BLOOD_TUI_INSTALL_DIR}/.local/bin}
+CORE_URL=${BLOOD_TUI_CORE_URL:-https://raw.githubusercontent.com/Walkercito/blood-core/main/install.sh}
 
 die() {
     echo "install.sh: $*" >&2
@@ -49,7 +49,7 @@ file_sha256() {
 sys=$(uname -s)
 mach=$(uname -m)
 unsupported() {
-    die "no prebuilt hc-tui for $sys/$mach — releases cover Linux \
+    die "no prebuilt blood-tui for $sys/$mach — releases cover Linux \
 x86_64/aarch64 (static musl) and macOS arm64/x86_64; build from source: \
 https://github.com/$REPO#build-and-run"
 }
@@ -72,10 +72,10 @@ case "$sys" in
 esac
 
 # --- version --------------------------------------------------------------
-if [ "${HC_TUI_VERSION:-}" ]; then
-    case "$HC_TUI_VERSION" in
-        v*) tag=$HC_TUI_VERSION ;;
-        *) tag="v$HC_TUI_VERSION" ;;
+if [ "${BLOOD_TUI_VERSION:-}" ]; then
+    case "$BLOOD_TUI_VERSION" in
+        v*) tag=$BLOOD_TUI_VERSION ;;
+        *) tag="v$BLOOD_TUI_VERSION" ;;
     esac
 else
     # releases/latest redirects to releases/tag/<tag> — follow it with a
@@ -95,7 +95,7 @@ esac
 version=${tag#v}
 
 # --- download + verify -----------------------------------------------------
-archive="hc-tui-$version-$target.tar.gz"
+archive="blood-tui-$version-$target.tar.gz"
 work=$(mktemp -d)
 tmp_dest=
 cleanup() {
@@ -121,41 +121,41 @@ actual=$(file_sha256 "$work/$archive")
     || die "checksum mismatch for $archive — nothing was installed"
 
 tar -xzf "$work/$archive" -C "$work"
-[ -f "$work/hc-tui" ] || die "$archive did not contain an hc-tui binary"
+[ -f "$work/blood-tui" ] || die "$archive did not contain an blood-tui binary"
 
 # --- install ---------------------------------------------------------------
 mkdir -p "$INSTALL_DIR"
 # Write inside the destination directory, then rename: the new binary
-# appears atomically, never a half-written hc-tui.
-tmp_dest="$INSTALL_DIR/.hc-tui.tmp.$$"
-cp "$work/hc-tui" "$tmp_dest"
+# appears atomically, never a half-written blood-tui.
+tmp_dest="$INSTALL_DIR/.blood-tui.tmp.$$"
+cp "$work/blood-tui" "$tmp_dest"
 chmod 755 "$tmp_dest"
-mv -f "$tmp_dest" "$INSTALL_DIR/hc-tui"
+mv -f "$tmp_dest" "$INSTALL_DIR/blood-tui"
 tmp_dest=
 
-echo "installed hc-tui $version ($target) to $INSTALL_DIR/hc-tui"
+echo "installed blood-tui $version ($target) to $INSTALL_DIR/blood-tui"
 case ":$PATH:" in
     *":$INSTALL_DIR:"*) ;;
     *) echo "note: $INSTALL_DIR is not on your PATH — add it or run the binary by its full path" ;;
 esac
 
-# --- hc core ---------------------------------------------------------------
-# hc-tui starts its own core, but hc must be installed first — a new user
+# --- bc core ---------------------------------------------------------------
+# blood-tui starts its own core, but bc must be installed first — a new user
 # gets the whole thing in one command.
-have_hc() {
-    command -v hc >/dev/null 2>&1 \
-        || [ -x "$INSTALL_DIR/hc" ] \
-        || [ -x "${HOME:-}/.local/bin/hc" ]
+have_bc() {
+    command -v bc >/dev/null 2>&1 \
+        || [ -x "$INSTALL_DIR/bc" ] \
+        || [ -x "${HOME:-}/.local/bin/bc" ]
 }
-if [ "${HC_TUI_SKIP_CORE:-}" != "1" ] && ! have_hc; then
-    echo "installing the hc core with the official installer"
+if [ "${BLOOD_TUI_SKIP_CORE:-}" != "1" ] && ! have_bc; then
+    echo "installing the bc core with the official installer"
     if curl -fsSL --retry 3 --connect-timeout 15 --max-time 600 \
         "$CORE_URL" -o "$work/core-install.sh" \
         && sh "$work/core-install.sh"; then
-        echo "installed the hc core"
+        echo "installed the bc core"
     else
-        echo "install.sh: warning: the hc core installer failed — hc-tui is installed" >&2
+        echo "install.sh: warning: the bc core installer failed — blood-tui is installed" >&2
         echo "install it later with:" >&2
-        echo "  curl -fsSL https://releases.herdr.dev/core/install.sh | sh" >&2
+        echo "  curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-core/main/install.sh | sh" >&2
     fi
 fi

@@ -3,7 +3,7 @@
 ## M0: Bootstrap (2026-11-04)
 
 - Implemented in `45cc5eb`; supervisor review and the private-data scan passed.
-- Added a Rust 2024 workspace with the `hc-tui` binary and `hc-proto` library.
+- Added a Rust 2024 workspace with the `blood-tui` binary and `blood-proto` library.
 - The CLI provides help, version, and an honest bootstrap message. It opens no
   core connection; the interactive UI is not implemented yet.
 - Added CI for formatting, all-target Clippy with denied warnings, and tests.
@@ -15,16 +15,16 @@
 
 ## M1: Protocol client (complete)
 
-- Task 1 (types and wire codecs): hc-proto now carries the typed params and
-  results for the methods hc-tui uses, strict JSON-RPC 2.0 envelopes with
+- Task 1 (types and wire codecs): blood-proto now carries the typed params and
+  results for the methods blood-tui uses, strict JSON-RPC 2.0 envelopes with
   structured `data.kind`/`hint` errors, a hello capability helper, and the
   bounded line and framed codecs over a shared read-ahead buffer. Conformance
   is tested against a pinned, sanitized copy of the OpenRPC schema
   (herdr-core `ec8adcdf`). The wire/envelope layer landed in `39b4247` and
   the typed layer in `bcb9e07`. Validation: the three checks pass locally
   with 59 tests, and supervisor review passed on the combined work.
-- Task 2 (endpoint discovery and transport): hc-proto resolves a core's
-  endpoint from injected environment values — session rules, `HC_SOCKET`,
+- Task 2 (endpoint discovery and transport): blood-proto resolves a core's
+  endpoint from injected environment values — session rules, `BC_SOCKET`,
   the `socket` config key, XDG runtime/state fallbacks and the socket-path
   length bound — and opens an owned connection: a Unix socket locally or one
   ssh child remotely (`-T`, batch auth, bounded stderr tail, reaped on
@@ -32,7 +32,7 @@
   dispatch, attach streams and subscription recovery are still open tasks.
   Validation: supervisor formatting, Clippy and 82 tests passed; ten repeated
   parallel transport runs passed after fixing the test-helper exec race.
-- Task 3 (concurrent RPC client): hc-proto's `Client` negotiates `hello`
+- Task 3 (concurrent RPC client): blood-proto's `Client` negotiates `hello`
   over the line codec and switches to framed mode without losing bytes the
   peer coalesced into the same read. Channel-0 calls run concurrently over
   one writer queue, correlated by id — a held call cannot stall others, and
@@ -105,7 +105,7 @@
   remains the next task.
   GitHub CI passed for `8c340a0`.
 - Task 7 (real-core integration): `tests/integration.rs` is an opt-in
-  suite gated on `HC_TUI_TEST_CORE` — missing binary fails the explicit
+  suite gated on `BLOOD_TUI_TEST_CORE` — missing binary fails the explicit
   run, ordinary `cargo test` never touches a real `hc`. Each test owns a
   `ScratchCore`: random `hctui-test-*` session, cleared inherited `HC_*`,
   temporary XDG/HOME roots, pre-seeded `host-a`, foreground `serve`, and
@@ -208,7 +208,7 @@
 ## M3a: Shared structure and layout — accepted with M3a.1 follow-up
 
 - Added the read-only herdr-app reader with label/cwd fallback, attributed
-  pinned BSP layout, and shared schema-1 hc-tui documents. Versioned writes
+  pinned BSP layout, and shared schema-1 blood-tui documents. Versioned writes
   preserve opaque fields, merge explicit CAS conflicts, fence stale topology
   and core identity, and coordinate concurrent fallback-group adoption.
 - Implemented layout/tab navigation, focus/swap/cycle/last pane, zoom/resize,
@@ -259,7 +259,7 @@
   read/parse failures retain the configuration and show a source diagnostic.
   Manual sidebar width and agent sorting survive reload.
 - Settings now shows the transient notice “Settings isn't available in
-  hc-tui yet” from its binding and mobile menu. The overlay remains M4;
+  blood-tui yet” from its binding and mobile menu. The overlay remains M4;
   its native differences are retained as pending-feature, never parity passes.
 - Size-holder recovery now uses passive resumed attaches. An owned proxy
   cuts desktop transports while a separate phone-size viewer stays active.
@@ -388,13 +388,13 @@
 - CI grows a macOS job (build all targets, `cargo test`,
   `scripts/test-install.sh` for the shasum fallback), and
   `.github/workflows/release.yml` builds all four targets on a `v*` tag,
-  packages `hc-tui-<version>-<target>.tar.gz` (binary + LICENSE + NOTICE
+  packages `blood-tui-<version>-<target>.tar.gz` (binary + LICENSE + NOTICE
   + short README), writes `sha256sums.txt`, and opens a **draft** GitHub
   release — publishing stays manual.
 - `scripts/install.sh` (POSIX): platform detection with a clear
-  unsupported message, latest release or `HC_TUI_VERSION`, sha256
+  unsupported message, latest release or `BLOOD_TUI_VERSION`, sha256
   verification that installs nothing on mismatch, atomic install into
-  `${HC_TUI_INSTALL_DIR:-$HOME/.local/bin}`, PATH and `hc` reminders.
+  `${BLOOD_TUI_INSTALL_DIR:-$HOME/.local/bin}`, PATH and `hc` reminders.
   `scripts/test-install.sh` covers it offline — file:// fixtures and
   stubbed `uname`/`curl`; it also runs in CI on both Linux and macOS.
 - Verified locally: the x86_64 musl build is `static-pie linked` (ldd
@@ -409,23 +409,23 @@
 
 ## v0.1.1: one-command install and start (branch feat/one-command)
 
-- `hc-tui` starts a local core itself when the resolved socket answers
+- `blood-tui` starts a local core itself when the resolved socket answers
   nothing (missing or refused), once per run, after terminal setup and
   without blocking the UI. It never starts one for `--remote` or a set
-  `HC_SOCKET`; the watcher reconnect picks the new core up. Failures
+  `BC_SOCKET`; the watcher reconnect picks the new core up. Failures
   show a notice: `hc isn't installed` with the official install
   command, or `Core start failed` with the first error line.
 - `scripts/install.sh` now runs the official `hc` installer when no
   `hc` is found on `PATH`, in the install dir or in `~/.local/bin`.
-  `HC_TUI_SKIP_CORE=1` skips it; a failed core install warns and keeps
-  hc-tui.
+  `BLOOD_TUI_SKIP_CORE=1` skips it; a failed core install warns and keeps
+  blood-tui.
 - `.github/workflows/pages.yml` publishes `scripts/install.sh` from a
   published release tag to Pages, with a minimal index; the short URL
   is not documented until a release ships.
 - Gates: formatting, all-target Clippy, the full suite (8 `core_start`
   unit tests, 6 PTY tests driving a fake `hc`), 28 offline installer
   tests and parsed workflow YAML all pass. On an owned scratch session
-  a core started by hc-tui (`hc 0.1.18-followcat.1`, `serve` pid
+  a core started by blood-tui (`hc 0.1.18-followcat.1`, `serve` pid
   1013562) still answered `hc server status` after detach and was
   stopped with `{"stopped":true}`.
 
@@ -447,7 +447,7 @@
 ## macOS: detach in a PTY (known issue, 2026-11-09)
 
 - On macOS the six `autostart` PTY tests time out: after `Ctrl+B q`
-  hc-tui is still running. A stack sample on the CI runner shows the
+  blood-tui is still running. A stack sample on the CI runner shows the
   main loop and the input thread idle in `kevent` and `poll`, so it
   isn't stuck on the way out. The cause isn't known, and no real macOS
   terminal has been checked. The input code is the same in v0.1.0.
@@ -457,11 +457,11 @@
   draining the PTY didn't change the result. The draining stays, since
   a test shouldn't leave the child blocked on output.
 
-## Programs can copy through hc-tui (branch fix/forward-osc52)
+## Programs can copy through blood-tui (branch fix/forward-osc52)
 
 - A program's OSC 52 write used to stop at the pane's VT. Codex selects
   with the mouse and copies this way, so it reported a copy while the
-  clipboard stayed as it was. hc-tui now takes the write from the VT,
+  clipboard stayed as it was. blood-tui now takes the write from the VT,
   through the same library hook the reference uses, and re-emits it to
   the host.
 - Each copy is written once: observers and popups count, the focused
@@ -477,7 +477,7 @@
 - `Ctrl+V` now reads the local clipboard image and uploads it to the
   program's machine with `terminal.put`, then pastes the returned path
   into the pane through the normal paste path. It applies on
-  `--remote`, on hc-tui itself running over SSH, and on a focused
+  `--remote`, on blood-tui itself running over SSH, and on a focused
   terminal on another machine (`machine/tN`) — matching the reference's
   `endpoint_accepts_local_images`. On a plain local endpoint `Ctrl+V`
   still reaches the program unchanged, and `Ctrl+Shift+V` stays text
@@ -508,7 +508,7 @@
   pages its scrollback by one pane height for those keys in a normal
   pane: main screen, no mouse reporting, and not a bare application
   cursor program without bracketed paste.
-- hc-tui now applies the same rule per key event at the pane route.
+- blood-tui now applies the same rule per key event at the pane route.
   Presses and repeats page the displayed pane's scrollback by its own
   height, their releases stay swallowed, and every other case falls
   through to encode and forward. The scroll lands on whatever surface
@@ -523,7 +523,7 @@
   scrollback region while the fixture program received nothing.
 ## Input drain budget no longer ends the client (branch fix/input-drain)
 
-- hc-tui could exit with `error: Input drain limit exceeded; an older
+- blood-tui could exit with `error: Input drain limit exceeded; an older
   route was closed`. The pane keeps at most eight in-flight route
   drains; when a burst of parked-route closes pushed a ninth, the
   oldest drain was dropped and the pane latched `close_error`. That
@@ -545,7 +545,7 @@
 - Gates: formatting, all-target Clippy and the full suite. The pane
   test `many_parked_routes_at_detach_evict_a_drain_without_failing`
   fails before the fix, and the new ignored end-to-end
-  `input_drain_e2e` drives the real `hc-tui --remote` through a fake
+  `input_drain_e2e` drives the real `blood-tui --remote` through a fake
   `ssh` and exits with the error before the fix. The 80x24 parity run
   matched on every checkpoint except the documented navigator
   footer-identity cells, and the installer and reference-vector gates
@@ -578,13 +578,13 @@
 
 ## CI: cache the Ghostty zig-pkg download (branch ci/zig-deps)
 
-- Every job that builds `hc-vt` (`checks`, `macos`, `integration` in
+- Every job that builds `blood-vt` (`checks`, `macos`, `integration` in
   ci.yml and the release matrix) now restores
   `vendor/ghostty/zig-pkg` through the composite action
   `.github/actions/zig-deps`, keyed on the Ghostty zon files,
   tools/install-zig.sh and tools/fetch-zig-deps.sh. On a miss,
   `tools/fetch-zig-deps.sh` runs a real `zig build` with the same `-D`
-  flags as crates/hc-vt/build.rs (prefix and local cache in temp), so
+  flags as crates/blood-vt/build.rs (prefix and local cache in temp), so
   the lazy dependencies the build requests while build.zig runs are
   fetched too (about 33 MB; `zig build --fetch=needed` covers only the
   eager set and leaves a partial cache). Up to 5 attempts, a
@@ -639,7 +639,7 @@
 
 ## Paste matrix: copy and paste across tabs, workspaces, machines and agents (branch test/paste-matrix)
 
-- Two ignored e2e tests drive a real `hc-tui` in a PTY against owned
+- Two ignored e2e tests drive a real `blood-tui` in a PTY against owned
   scratch cores with a file-backed clipboard stub: `paste_matrix_e2e`
   covers the local endpoint (22 cells) and `paste_matrix_remote_e2e`
   covers `--remote host-a`, `--remote host-b` through a hostname-routed
@@ -661,13 +661,13 @@
   bracketed-paste encoding entirely (`input_encoded` instead of a
   semantic paste), so a multiline paste into a `?2004` popup program
   would have fired line by line.
-- One documented difference kept: hc-tui's ghostty paste encoder
+- One documented difference kept: blood-tui's ghostty paste encoder
   rewrites `\n` to `\r` only in the unwrapped case where herdr passes
   `\n` verbatim; canonical programs see identical input.
 - Gates: fmt, all-target clippy, the full suite, the 29 installer
   tests, parity vectors and the 80x24 parity run (navigator footer
   exceptions only).
-- `real_agent_smoke_e2e` (ignored, `HC_TUI_REAL_AGENTS=1`) pastes into
+- `real_agent_smoke_e2e` (ignored, `BLOOD_TUI_REAL_AGENTS=1`) pastes into
   the real Claude Code, Codex, Devin and OpenCode without submitting.
   All four show pasted text in their input; over a remote endpoint
   Claude Code turns the uploaded image path into an image chip.
@@ -734,7 +734,7 @@
   and release suppression.
 - Gates: fmt, all-target clippy with denied warnings and the full suite
   pass on every commit (38c93aa, 33797c8, 4b9c46d). The scratch-core e2e
-  remains ignored until `HC_TUI_TEST_CORE` names a pinned binary.
+  remains ignored until `BLOOD_TUI_TEST_CORE` names a pinned binary.
 ## Dressed float frame, update check and --upgrade (branches feat/float-ui-polish, feat/float-ui-2)
 
 - The persistent float now draws a dressed frame: a rich left title
@@ -751,10 +751,10 @@
 - At startup one asynchronous check resolves `releases/latest`
   through the redirect (`curl -fsSIL -w %{url_effective}`) at most
   once per 24-hour cache window under
-  `$XDG_STATE_HOME/hc-tui/update-check.json`. A newer version raises
-  a dismissible notice; `hc-tui --upgrade` runs the official
+  `$XDG_STATE_HOME/blood-tui/update-check.json`. A newer version raises
+  a dismissible notice; `blood-tui --upgrade` runs the official
   installer and asks for a restart. Opt out with
-  `update.version_check = false` or `HC_TUI_NO_UPDATE_CHECK=1`.
+  `update.version_check = false` or `BLOOD_TUI_NO_UPDATE_CHECK=1`.
 - Tests: buffer-level assertions cover the title text and
   truncation, the hint's presence and disappearance, focused and
   keyboard-locked border states, shadow offsets clipped to the pane
@@ -850,7 +850,7 @@
 
 - Added `Endpoint::SshDocker` (`ssh+docker://[ssh_user@]ssh_host[:port]/[container_user@]<container>`)
   for reaching an `hc` core inside a Docker container on a remote SSH host
-  over hc-tui's multiplexed SSH transport.
+  over blood-tui's multiplexed SSH transport.
 - Strict ASCII allowlist parsing validates SSH usernames, aliases/IPv4,
   canonicalized bracketed IPv6 (rejecting `%` zone IDs), ports `1..=65535`
   without leading zeros, and Docker container/user identifiers without reading

@@ -13,7 +13,7 @@ let
   zigDeps = callPackage "${ghostty}/build.zig.zon.nix" { };
 in
 rustPlatform.buildRustPackage {
-  pname = "hc-tui";
+  pname = "blood-tui";
   version = (lib.importTOML "${src}/Cargo.toml").workspace.package.version;
   inherit src;
   cargoLock.lockFile = "${src}/Cargo.lock";
@@ -30,19 +30,19 @@ rustPlatform.buildRustPackage {
 
   cargoBuildFlags = [
     "-p"
-    "hc-tui"
+    "blood-tui"
   ];
   # ci.yml runs the tests; some need a terminal and /usr/bin.
   doCheck = false;
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
-  postInstall = "install -Dm644 LICENSE NOTICE -t $out/share/licenses/hc-tui";
+  postInstall = "install -Dm644 LICENSE NOTICE -t $out/share/licenses/blood-tui";
 
   meta = {
-    description = "Terminal UI for herdr-core";
-    homepage = "https://github.com/followcat/hc-tui";
+    description = "Terminal UI for blood-core";
+    homepage = "https://github.com/Walkercito/blood-tui";
     license = lib.licenses.asl20;
-    mainProgram = "hc-tui";
+    mainProgram = "blood-tui";
     platforms = lib.platforms.linux;
   };
 }

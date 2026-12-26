@@ -21,13 +21,13 @@ jobs:
       - uses: actions/cache@v4
         id: zig-cache
         with:
-          path: ${{ runner.temp }}/hc-tui-zig-0.16.0
+          path: ${{ runner.temp }}/blood-tui-zig-0.16.0
           key: zig-0.16.0-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/install-zig.sh') }}
       - name: Install Zig 0.16.0
         if: steps.zig-cache.outputs.cache-hit != 'true'
-        run: tools/install-zig.sh "${{ runner.temp }}/hc-tui-zig-0.16.0"
+        run: tools/install-zig.sh "${{ runner.temp }}/blood-tui-zig-0.16.0"
       - name: Add Zig to PATH
-        run: echo "${{ runner.temp }}/hc-tui-zig-0.16.0" >> "$GITHUB_PATH"
+        run: echo "${{ runner.temp }}/blood-tui-zig-0.16.0" >> "$GITHUB_PATH"
       - name: Check Zig version
         run: test "$(zig version)" = "0.16.0"
       - uses: ./.github/actions/zig-deps
@@ -35,7 +35,7 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: sh scripts/check-test-tmp.sh
-      - run: cargo test -p hc-tui --example parity_cells
+      - run: cargo test -p blood-tui --example parity_cells
       - run: python3 -m unittest discover -s scripts/parity -p 'test_*.py'
       - run: sh scripts/test-install.sh
       - run: sh tools/test-fetch-zig-deps.sh
@@ -54,13 +54,13 @@ jobs:
       - uses: actions/cache@v4
         id: zig-cache
         with:
-          path: ${{ runner.temp }}/hc-tui-zig-0.16.0
+          path: ${{ runner.temp }}/blood-tui-zig-0.16.0
           key: zig-0.16.0-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/install-zig.sh') }}
       - name: Install Zig 0.16.0
         if: steps.zig-cache.outputs.cache-hit != 'true'
-        run: tools/install-zig.sh "${{ runner.temp }}/hc-tui-zig-0.16.0"
+        run: tools/install-zig.sh "${{ runner.temp }}/blood-tui-zig-0.16.0"
       - name: Add Zig to PATH
-        run: echo "${{ runner.temp }}/hc-tui-zig-0.16.0" >> "$GITHUB_PATH"
+        run: echo "${{ runner.temp }}/blood-tui-zig-0.16.0" >> "$GITHUB_PATH"
       - name: Check Zig version
         run: test "$(zig version)" = "0.16.0"
       - uses: ./.github/actions/zig-deps
@@ -85,21 +85,21 @@ jobs:
           path: target/test-core
           key: test-core-${{ hashFiles('tools/build-test-core.sh') }}
       - run: tools/build-test-core.sh
-      # The test core ships its own zig; hc-vt builds fetch with it.
+      # The test core ships its own zig; blood-vt builds fetch with it.
       - uses: ./.github/actions/zig-deps
         with:
           zig: ${{ github.workspace }}/target/test-core/zig/zig
       - run: >
-          HC_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
-          cargo test -p hc-proto --test integration --
+          BLOOD_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
+          cargo test -p blood-proto --test integration --
           --ignored --test-threads=1
       - run: >
           ZIG=$PWD/target/test-core/zig/zig
-          HC_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
-          cargo test -p hc-tui --test real_core_smoke --
+          BLOOD_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
+          cargo test -p blood-tui --test real_core_smoke --
           --ignored --test-threads=1
       - run: >
           ZIG=$PWD/target/test-core/zig/zig
-          HC_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
-          cargo test -p hc-tui --test real_core_branch --
+          BLOOD_TUI_TEST_CORE=$PWD/target/test-core/herdr-core
+          cargo test -p blood-tui --test real_core_branch --
           --ignored --test-threads=1

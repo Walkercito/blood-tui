@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fetches the Zig packages that crates/hc-vt/build.rs needs into
+# Fetches the Zig packages that crates/blood-vt/build.rs needs into
 # GHOSTTY_DIR/zig-pkg, retrying past flaky mirrors (codeberg 504s,
 # dropped connections to deps.files.ghostty.org). CI runs it before
 # cargo triggers the real zig build; see .github/actions/zig-deps.
@@ -27,13 +27,13 @@ rm -f "$TIMEDOUT"
 trap 'rm -f "$TIMEDOUT"' EXIT
 trap 'exit 1' INT TERM
 
-# A real `zig build` with the flags crates/hc-vt/build.rs uses: lazy
+# A real `zig build` with the flags crates/blood-vt/build.rs uses: lazy
 # dependencies are only requested while build.zig runs, which --fetch
 # alone never does. Prefix and local cache go to temp so the vendored
 # tree only gains zig-pkg.
 set -- build -Demit-lib-vt -Doptimize=ReleaseFast -Dcpu=baseline \
-    --prefix "${TMPDIR:-/tmp}/hc-tui-zig-fetch-out" \
-    --cache-dir "${TMPDIR:-/tmp}/hc-tui-zig-fetch"
+    --prefix "${TMPDIR:-/tmp}/blood-tui-zig-fetch-out" \
+    --cache-dir "${TMPDIR:-/tmp}/blood-tui-zig-fetch"
 if [ "${ZIG_TARGET:-}" ]; then
     set -- "$@" "-Dtarget=$ZIG_TARGET"
 fi

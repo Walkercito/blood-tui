@@ -1,21 +1,21 @@
-# hc-tui requirements
+# blood-tui requirements
 
-hc-tui is a terminal UI client for [herdr-core](https://github.com/herdrdev/herdr-core) (`hc`).
+blood-tui is a terminal UI client for [blood-core](https://github.com/Walkercito/blood-core) (`bc`).
 Its keys, interaction, layout and UI must match herdr **0.9.5** (fixtures are recorded on
 0.9.5-followcat at `d00953e0`; see [parity](parity.md) for the difference). This is a hard requirement: with the same terminal size, configuration,
 terminals and states, matching surfaces must be identical cell by cell, including
 glyphs, colors and attributes. It works on the local machine and over plain SSH.
 
-It answers the gap described in herdrdev/herdr-core#25. hc itself draws nothing, the herdr 0.9 TUI
-runs its own separate runtime, and herdr-app is a desktop window that cannot run over SSH.
+It answers the gap described in herdrdev/blood-core#25. bc itself draws nothing, the herdr 0.9 TUI
+runs its own separate runtime, and blood-app is a desktop window that cannot run over SSH.
 
 Unofficial. Not affiliated with or endorsed by the Herdr project.
 
 ## Setups to serve
 
-1. **Remote-first:** an always-on Linux box runs hc and every agent. The user reaches it over SSH
+1. **Remote-first:** an always-on Linux box runs bc and every agent. The user reaches it over SSH
    from a laptop or desktop, like `herdr --remote <box>`.
-2. **Local:** the same machine runs hc and hc-tui, possibly next to herdr-app.
+2. **Local:** the same machine runs bc and blood-tui, possibly next to blood-app.
 3. **Narrow terminals:** phone SSH clients, and split terminal windows of 40 columns or more.
 
 ## Functional requirements
@@ -27,10 +27,10 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
   pane borders/titles, status line, popups, confirmations, scrollbars and copy-mode visuals.
 - The same key and mouse sequences must have the same effects, including modes, focus,
   sidebar clicks, dragging, scrolling, and prompt text.
-- Read the herdr configuration by default with herdr's parsing and defaults; an hc-tui
+- Read the herdr configuration by default with herdr's parsing and defaults; an blood-tui
   configuration may override it. No import step is required for existing customizations.
 - Adapt core data to herdr's presentation. Document each unavailable/different core fact,
-  its reason and exact replacement in `docs/parity.md`. Do not invent hc-tui display formats.
+  its reason and exact replacement in `docs/parity.md`. Do not invent blood-tui display formats.
 - Missing required core facts remain explicit `pending-core-fact` results, never passes.
   M2.2 adopts reviewed C3 facts after M2.1. M3a may implement structure, layout/tab operations, bindings and lock independently; M3b uses reviewed C3 per-record activity for chronology.
 - A committed neutral parity harness runs both clients in owned scratch sessions at
@@ -38,34 +38,34 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
   attributes. Every difference is a bug unless explicitly documented in `docs/parity.md`.
 
 ### R1 Connection
-- **Local:** connect to hc's Unix socket. Resolve it the way hc does: `HC_SOCKET` if set, else
-  the session given by `--session` / `HC_SESSION` (default `default`) under hc's runtime and state
+- **Local:** connect to bc's Unix socket. Resolve it the way bc does: `BC_SOCKET` if set, else
+  the session given by `--session` / `BC_SESSION` (default `default`) under bc's runtime and state
   directories.
 - **Remote:**
-  - **SSH:** `hc-tui --remote <ssh-target> [--session <s>]` speaks the same JSON-RPC through
-    `ssh <target> hc connect [--session <s>]`.
-  - **Docker (hc-tui only):** `hc-tui --remote docker://[user@]<container> [--session <s>]` speaks the same
+  - **SSH:** `blood-tui --remote <ssh-target> [--session <s>]` speaks the same JSON-RPC through
+    `ssh <target> bc connect [--session <s>]`.
+  - **Docker (blood-tui only):** `blood-tui --remote docker://[user@]<container> [--session <s>]` speaks the same
     JSON-RPC and framed attach streams through non-TTY
-    `docker [--context=<c>] exec -i [-u <user>] <container> hc connect --session=<s>` (the active Docker
+    `docker [--context=<c>] exec -i [-u <user>] <container> bc connect --session=<s>` (the active Docker
     context is pinned once at startup unless `DOCKER_HOST` is set; requiring `docker` on
-    local `PATH`, an active Docker CLI daemon/context, and `hc` on the container's default `PATH`;
-    with manual `hc server start` inside the container).
-  - **Docker over SSH (hc-tui only):** `hc-tui --remote ssh+docker://[ssh_user@]ssh_host[:port]/[container_user@]<container> [--session <s>]`
+    local `PATH`, an active Docker CLI daemon/context, and `bc` on the container's default `PATH`;
+    with manual `bc server start` inside the container).
+  - **Docker over SSH (blood-tui only):** `blood-tui --remote ssh+docker://[ssh_user@]ssh_host[:port]/[container_user@]<container> [--session <s>]`
     speaks the same JSON-RPC and framed attach streams by running single-layer
-    `docker exec -i [-u <container_user>] <container> hc connect '--session=<s>'` over `ssh`
+    `docker exec -i [-u <container_user>] <container> bc connect '--session=<s>'` over `ssh`
     with non-interactive hardening, opportunistic Unix `ControlMaster=auto` sharing (falling back
     when no usable control directory fits), local `SendEnv` scrubbing of inherited `DOCKER_HOST`,
     `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_TLS_VERIFY`, and `DOCKER_CERT_PATH` (without reading
     local `DOCKER_CONTEXT` or `DOCKER_HOST`), and in-negotiation `hello.core.id` pinning that
     fails closed on differing core IDs and surfaces a persistent UI drift notice (cloned state
     sharing an identical `core.id` is outside core-ID detection).
-  - Attach streams multiplex in framed mode on one shared `hc connect`: each attach gets its
+  - Attach streams multiplex in framed mode on one shared `bc connect`: each attach gets its
     own channel, so a burst of attaches costs one transport and one `hello`. RPC and
     subscription streams keep their own connections.
-  - On Unix SSH connections share one ssh login per target through hc-tui's own control
-    socket (`$XDG_RUNTIME_DIR/hc-tui-ssh`, kept 10 minutes past the last stream), so a
+  - On Unix SSH connections share one ssh login per target through blood-tui's own control
+    socket (`$XDG_RUNTIME_DIR/blood-tui-ssh`, kept 10 minutes past the last stream), so a
     burst of connections costs one login instead of one each. Never ask for or store passwords.
-- **Handshake:** check `hello` for protocol generation 1 and the methods hc-tui uses.
+- **Handshake:** check `hello` for protocol generation 1 and the methods blood-tui uses.
   - A missing method disables the feature that needs it and shows why. It never crashes.
 - **Reconnect:** reconnect with backoff. Resubscribe, then refetch documents after a reconnect or
   a `missed` event. The last inventory stays visible, marked offline.
@@ -78,22 +78,22 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
   - status records and turn;
   - live or finished.
 - Status comes only from core. That includes OSC 7501 records, and the screen-detected records
-  that a patched core may add. hc-tui never guesses status from screen text.
+  that a patched core may add. blood-tui never guesses status from screen text.
 
 ### R3 Spaces, tabs and panes
 - **Structure source, in this order:**
-  1. The herdr-app document: `doc.get {name: "herdr-app", on}` on each machine. Read it only;
+  1. The blood-app document: `doc.get {name: "blood-app", on}` on each machine. Read it only;
      the parser must tolerate versions and unknown fields.
-  2. The terminal labels `herdr.space` and `herdr.tab`.
+  2. The terminal labels `blood.space` and `blood.tab`.
   3. Grouping by machine and cwd.
-- **hc-tui's own layout state** lives in a core document named `hc-tui`, read with `doc.get` and
+- **blood-tui's own layout state** lives in a core document named `blood-tui`, read with `doc.get` and
   written with versioned `doc.set`; a conflict means re-read, then retry. It holds splits, focus,
-  zoom, and tabs created in hc-tui. Every hc-tui client of the same core shares the same workspace,
+  zoom, and tabs created in blood-tui. Every blood-tui client of the same core shares the same workspace,
   tab, split, and zoom structure while keeping its own independent focus after initial startup.
-- **Never write the `herdr-app` document by default** (herdrdev/herdr-app#43 is unresolved).
-  With `[experimental] register_herdr_app_terminals = true` (opt-in, default `false`), `hc-tui`
-  surgically registers newly created workspaces and single-terminal tabs in `herdr-app`.
-- **New terminals carry labels** (`herdr.space`, `herdr.tab`, `herdr.seen=0`) so herdr-app adopts
+- **Never write the `blood-app` document by default** (herdrdev/blood-app#43 is unresolved).
+  With `[experimental] register_blood_app_terminals = true` (opt-in, default `false`), `blood-tui`
+  surgically registers newly created workspaces and single-terminal tabs in `blood-app`.
+- **New terminals carry labels** (`blood.space`, `blood.tab`, `blood.seen=0`) so blood-app adopts
   them in the right place.
 
 ### R4 Sidebar
@@ -111,9 +111,9 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
 ### R5 Panes
 - Each visible pane retains an observe `terminal.attach` stream in framed mode,
   plus a silent size holder. The focused pane also has its input connection.
-  - It has VT emulation. Prefer the `ghostty-vt` crate that herdr-core and herdr use.
+  - It has VT emulation. Prefer the `ghostty-vt` crate that blood-core and herdr use.
   - It renders into a ratatui buffer.
-- **Size ownership follows hc's rules:**
+- **Size ownership follows bc's rules:**
   - the focused pane attaches as the active viewer;
   - visible background panes hold size leases, with no human input or focus claims;
   - transport recovery, remotely induced shared-layout updates, and viewing terminals not currently
@@ -134,16 +134,16 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
 
 ### R6 Keys
 - Use the pinned herdr's prefix model, defaults, action names and the user's configured
-  bindings. Read the herdr config by default (normally `~/.config/herdr/config.toml`),
-  preserving its parsing/default behavior; hc-tui config only overrides it.
+  bindings. Read the herdr config by default (normally `~/.config/blood-tui/config.toml`),
+  preserving its parsing/default behavior; blood-tui config only overrides it.
 - `toggle_lock` (default `prefix+ctrl+g`) turns on **lock**: every key, the prefix included, passes to the terminal
   until the unlock key. A prefix binding unlocks with its key alone (`Ctrl+G`), a direct binding with itself.
 
 ### R7 Actions
 - **Terminals:**
   - new terminal or agent with `terminal.run` (machine, cwd, labels, optional program);
-  - split; close with confirmation (`terminal.kill`); rename (`terminal.label herdr.title`);
-  - mark seen (`herdr.seen`); keep (`terminal.keep`).
+  - split; close with confirmation (`terminal.kill`); rename (`terminal.label blood.title`);
+  - mark seen (`blood.seen`); keep (`terminal.keep`).
 - **Input:** send a line (`terminal.send`), interrupt (`terminal.interrupt`), keys
   (`terminal.keys`).
 - **Workers:** peek at a worker in a popup; a worker with no tab nests under its parent's row, reads as its own name, and opens interactively from its row, where `↗ keep` adds a tab in its parent's space.
@@ -166,7 +166,7 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
 
 ### R8 Notifications
 - Ring the bell or send OSC 9/777 when a terminal becomes blocked or finishes, following
-  herdr-app's rules:
+  blood-app's rules:
   - not for sub-agents;
   - not while the terminal is viewed;
   - one alert per turn, after a short settle.
@@ -189,16 +189,16 @@ Unofficial. Not affiliated with or endorsed by the Herdr project.
 - **Tests:**
   - unit tests;
   - a scripted fake core (JSON-RPC server) for UI and state tests;
-  - integration tests against a real `hc` built from source. They run in a scratch session with
+  - integration tests against a real `bc` built from source. They run in a scratch session with
     temporary XDG directories and never touch a user's sessions.
 - **CI:** GitHub Actions running `cargo fmt --check`, `cargo clippy -D warnings` and `cargo test`.
-- **License:** Apache-2.0. Code derived from herdr or herdr-core keeps a header naming its origin,
+- **License:** Apache-2.0. Code derived from herdr or blood-core keeps a header naming its origin,
   and NOTICE lists it.
 - **English everywhere.**
 
 ## Out of scope for v1
 - herdr mods and plugins, and the file panel.
-- Writing the herdr-app document.
+- Writing the blood-app document.
 - Inline images (kitty graphics) beyond the first version, which needs a host terminal that supports them: images behind
   popups and floating panes, and hosts without shared-file
   transport. See [runtime](runtime.md#inline-images-kitty-graphics).

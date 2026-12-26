@@ -8,7 +8,7 @@ to keys and mouse input.
 The fixtures below were recorded against herdr 0.9.5-followcat (source revision
 `d00953e081389eb5f8ea006896fbf4a17b2f9dfc`). It differs from 0.9.5 in two
 server-side status detections, which the TUI draws no differently, and in three
-client features that hc-tui carries as its own additions, not as parity claims:
+client features that blood-tui carries as its own additions, not as parity claims:
 text selection kept in popups, the keyboard shortcut lock, and SSH clipboard
 image paste.
 
@@ -37,7 +37,7 @@ revision when similarly named older server-side UI code differs.
 
 The baseline configuration is herdr's `config.toml`, normally
 `~/.config/herdr/config.toml`, with herdr's parsing and defaults. Reading it
-does not migrate or rewrite it. Any hc-tui-specific override must overlay
+does not migrate or rewrite it. Any blood-tui-specific override must overlay
 that baseline. Parsing a binding does not make an action outside the current
 milestone available.
 
@@ -63,7 +63,7 @@ adapt its word to the reference presentation:
 |---|---|
 | `working` | Working |
 | `blocked` | Blocked |
-| `error` | Error (hc-tui extension: urgent red, ranks right after Blocked and before Done, so auxiliary `working`/`done`/`idle` records cannot hide a failure; `●` in dots style, `!` in symbols style) |
+| `error` | Error (blood-tui extension: urgent red, ranks right after Blocked and before Done, so auxiliary `working`/`done`/`idle` records cannot hide a failure; `●` in dots style, `!` in symbols style) |
 | `idle` | Idle when acknowledged; Done after an unacknowledged completion |
 | `done` | Idle without an unseen authoritative completion marker; Done with one |
 | `ready`, `finished` | Legacy display aliases do not establish completion without a core marker |
@@ -84,14 +84,14 @@ difference.
 
 | Reference fact | Core facts and required replacement |
 |---|---|
-| Workspace/tab/layout identities | M2 uses raw `herdr.space`/`herdr.tab` labels and endpoint/cwd fallback, with distinct unlabelled tabs. M3 reads the herdr-app document and shares hc-tui layout. Display clipping never changes identity. |
-| Agent runtime state | Use the authoritative root/named status record and the vocabulary above. Core supplies status; hc-tui does not add screen detection. |
+| Workspace/tab/layout identities | M2 uses raw `herdr.space`/`herdr.tab` labels and endpoint/cwd fallback, with distinct unlabelled tabs. M3 reads the herdr-app document and shares blood-tui layout. Display clipping never changes identity. |
+| Agent runtime state | Use the authoritative root/named status record and the vocabulary above. Core supplies status; blood-tui does not add screen detection. |
 | Manual, reported and OSC titles | All are available: `herdr.title`, status `title`, terminal `title`. Keep separate source fields. The optional core terminal `name` supplies the source name field. Title loss or swapping is a bug. |
 | Shared completion acknowledgement | C3 still supplies no shared acknowledgement or output-consumption fence. Local acknowledgement resets/baselines on activity `(core_id, epoch, scope)` changes; `revision` alone does not reset it or advance recency. It is not synchronized or persisted across clients. |
 | Global state-change ordinal | Optional C3 `activity.records[""].state_ordinal` and `completion_ordinal` are retained with `core_id`, `epoch`, `scope`, `revision` and named records. The maximum present clock orders comparable members of each incoming batch only; display receipts are allocated before watcher coalescing. Changed/new agents allocate from max current cache, unchanged retain, absent prune; foreign counters are never compared. Delayed A10 after A20/B displays A10 > B > A20. No timestamp/turn inference or permanent domain queues. See [chronology](#completion-identity-and-chronology). |
-| Workspace branch | C3 `repository.branch`, displayed only for `state == "ready"`. Pending/stale/unavailable and future states retain their full facts but hide Git presentation; absence means unsupported. Validated against the pinned `.8` fixtures. On a core that does not advertise `repository_facts` (official `hc`), the branch comes from hc-tui's own probe instead, which copies the Herdr app's command and cadence: `git -C <folder> rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir --abbrev-ref HEAD` through `machine.exec` on the terminal's machine, blank when detached or on any failure (see [sidebar](sidebar.md#workspace-branch-without-repository-facts)). The probe never runs where the core's facts apply. |
+| Workspace branch | C3 `repository.branch`, displayed only for `state == "ready"`. Pending/stale/unavailable and future states retain their full facts but hide Git presentation; absence means unsupported. Validated against the pinned `.8` fixtures. On a core that does not advertise `repository_facts` (official `hc`), the branch comes from blood-tui's own probe instead, which copies the Herdr app's command and cadence: `git -C <folder> rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir --abbrev-ref HEAD` through `machine.exec` on the terminal's machine, blank when detached or on any failure (see [sidebar](sidebar.md#workspace-branch-without-repository-facts)). The probe never runs where the core's facts apply. |
 | Git ahead/behind counts | Nullable C3 `repository.ahead_behind`, with checked u64-to-usize conversion. Unknown stays absent, distinct from observed `(0,0)`. Promisor configuration, including false/empty values, deliberately suppresses counts. On a core without `repository_facts`, the probe fills the counts from `git rev-list --left-right --count HEAD...@{upstream}` (see [sidebar](sidebar.md#workspace-branch-without-repository-facts)); no upstream or any failure stays absent. Source policy differences are recorded separately, never passes. Validated against the pinned `.8` fixtures. |
-| Worktree identity and label | Logical C3 identity groups by `(repository.core_id, checkout.repository_key)` and distinguishes `checkout_key`; all keys/paths stay opaque. Ready facts retain names, root, linked and bare flags in neutral checkout metadata. Following the official Herdr app (`herdr-app`, `defaults/mods/sheet-side/spaces.js`), linked Git worktree nesting is derived dynamically from checkout facts (`repository_facts` on fork `hc` for non-bare checkouts, or `git rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir` via `branch_probe` on official `hc`, keyed per endpoint/machine and `common_dir`; linked means `git_dir != common_dir`, so submodule and `--separate-git-dir` main checkouts stay main), without a custom `hc-tui` document membership schema. Tree glyphs, `Collapse`/`Expand` toggles, aggregated status, and branch-derived child labels apply whenever a repository has both a main checkout and at least one linked worktree open; standalone linked worktrees stay flat. Worktree creation/open/removal are implemented through `machine.exec` (issue #129). |
+| Worktree identity and label | Logical C3 identity groups by `(repository.core_id, checkout.repository_key)` and distinguishes `checkout_key`; all keys/paths stay opaque. Ready facts retain names, root, linked and bare flags in neutral checkout metadata. Following the official Herdr app (`herdr-app`, `defaults/mods/sheet-side/spaces.js`), linked Git worktree nesting is derived dynamically from checkout facts (`repository_facts` on fork `hc` for non-bare checkouts, or `git rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir` via `branch_probe` on official `hc`, keyed per endpoint/machine and `common_dir`; linked means `git_dir != common_dir`, so submodule and `--separate-git-dir` main checkouts stay main), without a custom `blood-tui` document membership schema. Tree glyphs, `Collapse`/`Expand` toggles, aggregated status, and branch-derived child labels apply whenever a repository has both a main checkout and at least one linked worktree open; standalone linked worktrees stay flat. Worktree creation/open/removal are implemented through `machine.exec` (issue #129). |
 | Repository-root fallback label | C3 `checkout.repo_root` and `repository.auto_label` replace launch-cwd inference; explicit herdr-app/space/tab membership retains precedence. A plain-directory observation is distinct from an unsupported absent repository object. Validated against the pinned `.8` fixtures. |
 | Workspace/agent tokens | No documented mapping for the source configurable token/context-usage values. Leave token collections empty. Unknown protocol extensions are retained without guessing their meaning. |
 | Agent state labels | No documented equivalent for the source server's state-label collection. Leave it empty; core parent addresses or record sources are not state labels. |
@@ -241,7 +241,7 @@ The committed harness must run both programs through real PTYs at 80x24,
   for each of the zero-capability and confirmed-Kitty host profiles
   (100 captured cases), 23 held/layout/live-mode/orphan cases, seven focus
   cases, 35 functional-key cases and 225 mouse cases: 390 total, all from
-  the pinned reference in `crates/hc-tui/tests/fixtures/`. With the reference
+  the pinned reference in `crates/blood-tui/tests/fixtures/`. With the reference
   manifest, both clients replay every fixture and their post-case/detach
   input is checked too. Only synthesized CSI-u release ordering in the
   detach tail is compared as a multiset: the reference drains a HashMap.
@@ -335,7 +335,7 @@ and explicit take-control action remain available.
 
 ## Graceful detach and dead-wire releases
 
-Like the reference server, hc-tui retains forwarded key presses separately
+Like the reference server, blood-tui retains forwarded key presses separately
 from client shortcuts, then releases the remaining presses on graceful
 detach. A later UI-consumed press does not erase an earlier delivered press.
 Unencodable Hyper/Meta chords still update the source-style held-key ledger.
@@ -347,7 +347,7 @@ server-held presses until real release, replacement or actual detach.
 There is one narrower transport limitation: the reference server owns native
 key leases and can synthesize releases when a client disappears. Core's DATA
 stream carries bytes and does not maintain those native leases. If a wire
-dies after a press reached the program, hc-tui cannot deliver the later
+dies after a press reached the program, blood-tui cannot deliver the later
 release on that dead wire. It never sends it to a replacement incarnation
 or another viewer to conceal the loss. Undispatched taps, ordinary key-up,
 healthy switched routes and graceful detach are not covered by this gap.
@@ -363,7 +363,7 @@ before a run can report success.
 
 Detach must restore raw mode, cursor visibility, line wrap, keyboard flags,
 alternate screen, paste, focus, mouse and scheme reporting. The tested
-reference retains its last window title on exit, so hc-tui follows that
+reference retains its last window title on exit, so blood-tui follows that
 measured behavior rather than inventing a title reset.
 
 
@@ -451,7 +451,7 @@ unchanged allocation or a mismatching core grid does not trigger a reclaim loop.
 Alternating genuine activity can legitimately cause repeated reflows.
 
 This differs from pinned herdr's direct-attach resize lock, which protects the
-direct viewer from TUI layout resizes until detach. hc-tui follows hc's current
+direct viewer from TUI layout resizes until detach. blood-tui follows hc's current
 latest-activity policy and cannot promise that lock. A phone initially wins;
 a desktop user returning can take size back. Exact lock parity would require
 an explicit core ownership contract, not observer-side guessing. M3a.1's owned
@@ -464,7 +464,7 @@ fallback on phone detach and real desktop-allocation reclamation.
 In the pinned pre-C3 core, canonical `t...` addresses are not recycled for a
 new terminal within preserved core state. The serialized registry retains a
 monotonic `next_id`; allocation refuses exhaustion instead of wrapping.
-Names may be reassigned, but hc-tui closes canonical addresses. Thus normal
+Names may be reassigned, but blood-tui closes canonical addresses. Thus normal
 allocation cannot replace a closed record with a different terminal at the
 same address between validation and kill. State replacement/reset and remote
 origin redirection are outside that per-core identity guarantee.
@@ -584,9 +584,9 @@ These are measured behavioral differences, not bugs waived by annotation.
 Everything else on the compared surfaces still diffs normally.
 
 - **Kitty graphics are host-probed and auto-enabled by default.** herdr 0.9.5 shows inline images by default and probes
-  nothing: whenever its setting is on it always emits image commands at the host. hc-tui auto-enables them by default
+  nothing: whenever its setting is on it always emits image commands at the host. blood-tui auto-enables them by default
   when `terminal.kitty_graphics` (or the legacy `experimental.kitty_graphics`) is unset or `true`, gated by a positive
-  host probe — hc-tui asks the host for support at startup (`ESC_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA ESC\` before the
+  host probe — blood-tui asks the host for support at startup (`ESC_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA ESC\` before the
   primary-DA canary) and emits nothing before a positive answer or after a negative one, degrading silently unless the
   user explicitly set `kitty_graphics = true`. Setting `kitty_graphics = false` disables inline images even on capable
   hosts. Everything painted over the pane surface occludes the images behind it — popups, floating panes, menus, modals,
@@ -600,14 +600,14 @@ Everything else on the compared surfaces still diffs normally.
   (herdr `composition.rs`) match herdr 0.9.5 on desktop: with no snapshot the
   placeholder shows alone and the banner is not drawn, as in herdr's
   `compose_unavailable`. On mobile herdr paints the placeholder on row 0 of
-  the pane area; hc-tui has a mobile header there, so the placeholder is on
+  the pane area; blood-tui has a mobile header there, so the placeholder is on
   the first row of the pane area, right under the header. See
   [sidebar](sidebar.md#active-machine-banner-and-placeholder).
 - **Agent list follows the focus.** The reference scrolls its agents list only
   on previous/next agent and endpoint-agent navigation; a tab switch, a
   workspace switch, a sidebar click, a pane-focus key or a core-driven focus
   change leaves the list where it was, so the focused row can sit out of view.
-  hc-tui scrolls the focused agent's row into the visible part of whichever
+  blood-tui scrolls the focused agent's row into the visible part of whichever
   agents list is drawn — the plain agents panel or the aggregate
   `endpoint_agents` list — on every focus change, using the reference's own
   `list_scroll_start_to_reveal` so an already visible row moves nothing. A
@@ -620,7 +620,7 @@ Everything else on the compared surfaces still diffs normally.
   an owned restart (the epoch changes, existing markers baseline into the new
   epoch). Herdr's `server live-handoff` replaces the server but resets
   chronology to null. A fresh client therefore baselines retained completion
-  facts one way in hc-tui and another in herdr, and equal-priority ordering
+  facts one way in blood-tui and another in herdr, and equal-priority ordering
   after a restart can legitimately differ between the two.
 - **Receipt order across machines.** Foreign `(core_id, epoch, scope)`
   domains are never compared with each other's counters; cross-machine agents
@@ -638,8 +638,8 @@ Everything else on the compared surfaces still diffs normally.
   shows nothing. It is transient — measured clearing in under one second
   after restart in the `.9` native runs — and the chronology checkpoint now
   waits it out and records the delay.
-- **Machine state words (hc-tui only).** The reference badges every
-  Attention machine the same way. hc-tui names the machine's own state:
+- **Machine state words (blood-tui only).** The reference badges every
+  Attention machine the same way. blood-tui names the machine's own state:
 
   | Core `machine.list` state | Sidebar word | Colour |
   |---|---|---|
@@ -654,13 +654,13 @@ Everything else on the compared surfaces still diffs normally.
   Only the sidebar's machine row changes. The collapsed sidebar glyph, the
   active-machine banner, the placeholder and the mobile switcher still show
   these as Attention.
-- **Machines popup (hc-tui only).** `prefix+m` lists the machines and runs
+- **Machines popup (blood-tui only).** `prefix+m` lists the machines and runs
   `hc machine login` for the one picked when it is not online (`--via`
   machines are only connected); the reference has no such surface. See
   [keys](keys.md#machines).
 - **Machine context menu and dialogs.** The reference TUI has no machine
   management surface: a right-click on a machine row falls through its
-  dispatch and shows nothing. hc-tui opens a machine menu — the Local row
+  dispatch and shows nothing. blood-tui opens a machine menu — the Local row
   offers `New workspace` and `Add machine`; a connected remote row offers
   `New workspace`, `Rename machine` and `Remove machine`; a disconnected one
   offers `Connect` in place of `New workspace`, since Connect does nothing on
@@ -686,7 +686,7 @@ Everything else on the compared surfaces still diffs normally.
   - It opens where `new workspace` on an empty core does, in the core's default
     folder. herdr uses the server's home, or `terminal.new_cwd`.
   - It is made on the connected core only, and only when no known machine has a
-    workspace either. herdr fills each server on its own. `hc-tui` waits while a
+    workspace either. herdr fills each server on its own. `blood-tui` waits while a
     machine is still `connecting`, and does not wait for an unreachable one, nor
     on a core without `machine.list`.
   - A failed attempt shows one notice and is not repeated until a workspace has
@@ -701,11 +701,11 @@ Everything else on the compared surfaces still diffs normally.
   and `detach` — anchored above the footer, right-aligned with the
   launcher, opening and closing on a launcher press and driven by
   Up/Down/`k`/`j`, Enter, Esc and pointer move/click. Rows dispatch the same
-  actions as their keybinds; the update row opens hc-tui's in-client update
+  actions as their keybinds; the update row opens blood-tui's in-client update
   card instead of the reference's release-notes overlay, and the launcher's
   `●` dot keeps its accent (update) and green (pending restart) colours.
 - **Agent context menu.** The reference TUI has no agent-row menu: a
-  right-click on an agent row or chip falls through its dispatch. hc-tui
+  right-click on an agent row or chip falls through its dispatch. blood-tui
   opens an extension menu in the reference's style — `Send a line...`
   (a small text dialog → `terminal.send`), `Interrupt`
   (`terminal.interrupt`), `Mark read`/`Mark unread` (`herdr.seen` through
@@ -749,7 +749,7 @@ Everything else on the compared surfaces still diffs normally.
   worktree only, with herdr-app's safety checks: the prepare step reads
   dirty status, the worktree lock and submodule commits that exist
   nowhere else, and shows them as upfront warnings (the reference TUI
-  only escalates after a dirty refusal; hc-tui also escalates a dirty
+  only escalates after a dirty refusal; blood-tui also escalates a dirty
   refusal that appears after a clean prepare). Enter closes the space's
   terminals and waits up to 10 s for them to exit before
   `git worktree remove` — force only with the shown consent — and the
@@ -786,23 +786,23 @@ Everything else on the compared surfaces still diffs normally.
   action keeps the machine it started on and ends when its workspace
   disappears.
 - **Workspace rename persistence.** The reference stores workspace labels in
-  its own client state; hc-tui persists the rename as an `adoptions` entry in
-  the owned `hc-tui` document (`machine`, `space`, `name`, `custom_label`),
+  its own client state; blood-tui persists the rename as an `adoptions` entry in
+  the owned `blood-tui` document (`machine`, `space`, `name`, `custom_label`),
   CAS-written with opaque/concurrent fields preserved. It never writes the
   foreign `herdr-app` document, and owned adoptions override foreign labels
   for cwd-grouped workspaces too.
 - **Navigate-mode binding tail.** In the reference's `route_navigate_key`, an
   unmatched key still resolves prefix-dispatch bindings — e.g. `z` executes
-  `prefix+z` (Zoom) and leaves Navigate. hc-tui consumes unmatched Navigate
+  `prefix+z` (Zoom) and leaves Navigate. blood-tui consumes unmatched Navigate
   keys without dispatch. Measured: while Navigate is held open, a plain `z`
-  keeps the NAVIGATE bar in hc-tui where the reference exits to Terminal.
+  keeps the NAVIGATE bar in blood-tui where the reference exits to Terminal.
   Pane-focus/cycle bindings, the foreign-preview reject notice and the
   custom-command tail of that function are equally undispatched. Pre-dates
   M4s1 (M3a navigate surface); the M4s1 scenario exits Navigate with Escape
   before later checkpoints, and the gap stays open here rather than fixed
   inside this slice.
 - **Synthesized notifications.** hc's core emits no notification events; the
-  reference receives `SemanticNotification`s from its server. hc-tui derives
+  reference receives `SemanticNotification`s from its server. blood-tui derives
   alerts client-side by diffing each pane's effective status word on every
   reconcile — the herdr-app `alert` rule (blocked/error entries and busy
   exits; panes only, never sub-agents; unseen targets only; at most once per
@@ -811,29 +811,29 @@ Everything else on the compared surfaces still diffs normally.
   visible card/banner, OSC 9/99 bytes and `prefix+o` focus are byte/frame
   identical; only the trigger evidence is a word diff instead of a server
   event. An agent whose first status is `blocked` with kind `auth` raises
-  no alert (hc-tui only): some agents report that on every start, while they
+  no alert (blood-tui only): some agents report that on every start, while they
   check a saved sign-in, and go on by themselves. The sidebar still shows it,
   and `auth` after any other status alerts as usual.
 - **Notification sound as a host bell.** The reference plays `done.mp3` /
-  `request.mp3` (or configured paths) through an audio player; hc-tui has no
+  `request.mp3` (or configured paths) through an audio player; blood-tui has no
   audio surface and writes a single BEL to the outer terminal per accepted
   sound request. `[ui.sound]` gating, per-agent overrides and the
-  `HERDR_DISABLE_SOUND`/`NEXTEST` kill-switches match the reference; the mp3
+  `BLOOD_TUI_DISABLE_SOUND`/`NEXTEST` kill-switches match the reference; the mp3
   path fields parse but are never opened.
 - **Terminal bell accounting.** hc's core has no `TerminalBell` message, so
-  hc-tui counts BEL bytes inside its VT emulator and forwards them to the
+  blood-tui counts BEL bytes inside its VT emulator and forwards them to the
   host in 64-byte chunks. The wire effect is identical to the reference's
   server-counted `ServerMessage::TerminalBell` fanout; the counting point
   moved client-side.
-- **Pane-emitted OSC 52 is forwarded by every attached hc-tui.** The
+- **Pane-emitted OSC 52 is forwarded by every attached blood-tui.** The
   reference's core detects OSC 52 writes inside a pane and sends
   `ServerMessage::Clipboard` to the foreground client only. hc's wire has
-  no clipboard message, so hc-tui takes the write from the pane's own VT
-  and re-emits it to the host. With two hc-tui clients on one core, both
+  no clipboard message, so blood-tui takes the write from the pane's own VT
+  and re-emits it to the host. With two blood-tui clients on one core, both
   write. Only panes with a cached observer, and popups, are covered.
 - **Copy-mode motions and search run client-side.** The reference asks
   its server through `pane.copy-motion`/`pane.copy-search` RPCs and
-  streams matches back; hc's wire has neither method, so hc-tui ports
+  streams matches back; hc's wire has neither method, so blood-tui ports
   the reference's own algorithms (`RetainedTextBuffer` word/paragraph
   atoms, literal case-aware search with the same 4096-byte query and
   1024-match limits) over the visible VT text. Cursor targets, match
@@ -843,12 +843,12 @@ Everything else on the compared surfaces still diffs normally.
 - **No host clipboard read for the copy search prompt.** In the
   reference, `Ctrl+V`/`Ctrl+Shift+V` inside an open copy search prompt
   (or a focused overlay query) reads the host clipboard and inserts the
-  text. hc-tui has no clipboard-read surface, so the key is consumed
+  text. blood-tui has no clipboard-read surface, so the key is consumed
   with no insert. Bracketed-paste events do reach the prompt's query
   through `insert_copy_search_text`, exactly like the reference's Paste
   arm; the image-paste key is also consumed inside copy mode rather
   than pasting into the pane.
-- **`system` delivery falls back to terminal.** hc-tui has no desktop
+- **`system` delivery falls back to terminal.** blood-tui has no desktop
   notification integration, so `delivery = "system"` writes the same OSC
   9/99 sequence as `terminal`. `off` still synthesizes (and suppresses
   output), `herdr` renders the card/banner.
@@ -856,11 +856,11 @@ Everything else on the compared surfaces still diffs normally.
   is implemented: a successful nonempty copy shows the `copied to
   clipboard` card at the configured `position` for the reference's fixed
   two seconds, gated by `enabled`. The `UpdateInstalled`/`Custom`
-  notification kinds still have no trigger in hc-tui and their keys are
+  notification kinds still have no trigger in blood-tui and their keys are
   not parsed. `[ui.toast]` itself matches the reference, including the
   legacy `enabled` mapping and the 3600-second `delay_seconds` cap.
 - **`herdr.seen` worker.** The label write and the turn rule are the
-  reference's; hc-tui performs them on a dedicated channel worker so a
+  reference's; blood-tui performs them on a dedicated channel worker so a
   failed write retries without touching layout operation results. The wire
   writes are the same `terminal.label` calls.
 - **Toast capture timing.** Both sides anchor the same 5/8-second toast
@@ -878,14 +878,14 @@ Everything else on the compared surfaces still diffs normally.
   `snapshot.config_diagnostic` into the config toast — identical local and
   endpoint summaries render as `client + endpoint: <summary>`. hc's hello
   has no `server.reload-config` method and no `config_diagnostic` field, so
-  hc-tui's reload stays client-local and the toast renders only the local
+  blood-tui's reload stays client-local and the toast renders only the local
   `config.toml …; herdr config check` summary. The underlying diagnostics,
   the summary text and the right-aligned yellow banner row are identical;
   the prefix and its extra width are not producible.
 - **Integrations section content.** hc advertises no
   `integration.list`/`integration.install` methods, so the reference's
   built-in target list (`pi`, `claude`, … with found/not-found rows and
-  install affordances) cannot be produced. hc-tui renders the section's
+  install affordances) cannot be produced. blood-tui renders the section's
   reference empty state — `no integration targets available` — and applying
   the row is inert. The `settings-*-integrations` checkpoints therefore
   differ by exactly that section body (measured 209 cells at 80/65 columns,
@@ -908,20 +908,20 @@ Everything else on the compared surfaces still diffs normally.
   and close — is cell-identical. The row list, search, filters,
   scrolling, mouse handling and focus acceptance are unaffected.
 - **Agent-panel sort default and remembered chrome choices.** Deliberate:
-  hc-tui's `[ui] agent_panel_sort` defaults to `priority`, where the
+  blood-tui's `[ui] agent_panel_sort` defaults to `priority`, where the
   reference's configured default is `spaces`; an explicit `spaces`
   (or the `workspaces` alias) still selects space order. Like the
-  reference, hc-tui persists the manually chosen chrome state —
+  reference, blood-tui persists the manually chosen chrome state —
   `agent_panel_sort`, `sidebar_width`, `sidebar_section_split`,
   `sidebar_collapsed`, `collapsed_groups`, `remote_collapsed_groups` —
   as one JSON file per endpoint under its own state root
-  (`$XDG_STATE_HOME/hc-tui/client-shell/`, else
-  `~/.local/state/hc-tui/client-shell/`), keyed by the local socket
+  (`$XDG_STATE_HOME/blood-tui/client-shell/`, else
+  `~/.local/state/blood-tui/client-shell/`), keyed by the local socket
   path or the remote target+session, written atomically through a temp
   file and rename. A saved choice wins over config at start and a
   config reload keeps it; a missing or malformed file is ignored and a
   failed write is a notice. `collapsed_endpoints` is not persisted —
-  the reference does not persist it either. The file lives in hc-tui's
+  the reference does not persist it either. The file lives in blood-tui's
   state root, never herdr's. The parity config copy therefore selects
   herdr's own value (`agent_panel_sort = "spaces"`), which restores the
   reference header label and agent order; with the previous default the
@@ -933,7 +933,7 @@ Everything else on the compared surfaces still diffs normally.
   machines added (`hc machine add`), each machine's spaces get their own
   headers without naming the machine, so a space of the same name on two
   machines heads two groups.
-- **Agent-panel space folds.** hc-tui extends the grouped panel: each
+- **Agent-panel space folds.** blood-tui extends the grouped panel: each
   header shows `▾` or `▸`, a left click on its label line (never the blank
   gap above it) folds the space's agents away or brings them back, and the
   fold is remembered per machine across restarts, like the sidebar's
@@ -1009,7 +1009,7 @@ Everything else on the compared surfaces still diffs normally.
   - The popup says `blocked` where the app's peek says `needs you`, and
     shows the mapped status: a raw `done` reads `idle` here, where the
     app's peek shows `finished`, and a raw `error` reads `error` in both.
-- **Persistent float default for a shell popup.** Deliberate: an hc-tui
+- **Persistent float default for a shell popup.** Deliberate: an blood-tui
   `[[keys.command]]` with `type = "popup"` whose command is a bare
   interactive shell is the tab's persistent float unless the entry says
   `persistent = false`. The reference always runs a one-shot popup. The
@@ -1028,7 +1028,7 @@ Everything else on the compared surfaces still diffs normally.
   popup-command chords reach the worker. Under the lock only the chord's
   exit remains, so the popup can always be closed: prefix then Esc.
 - **The keyboard lock key is configurable and starts behind the prefix.** Deliberate: the reference locks and unlocks
-  with a fixed Ctrl+G, which Claude Code, Pi, Codex CLI and Gemini CLI use to open the prompt in an editor. hc-tui adds
+  with a fixed Ctrl+G, which Claude Code, Pi, Codex CLI and Gemini CLI use to open the prompt in an editor. blood-tui adds
   `[keys] toggle_lock`, default `prefix+ctrl+g`, and unlocks with Ctrl+G alone so the prefix still passes straight
   through while locked. `toggle_lock = "ctrl+g"` restores the reference's behaviour; the harness pins it in the
   **candidate's private config copy only**. See [keys](keys.md#keyboard-lock).
@@ -1045,19 +1045,19 @@ Everything else on the compared surfaces still diffs normally.
   checkpoint is skipped. Both clients also share one fixture directory,
   because the navigator prints the pane's cwd verbatim, and the neutral
   programs pin the host cursor shape in their first paint.
-- **In-client update card and restart.** Deliberate hc-tui addition: the reference tells the user to detach and
-  run `herdr update`. hc-tui adds the card from `prefix+u`, the header badge and the startup toast: the release notes of
+- **In-client update card and restart.** Deliberate blood-tui addition: the reference tells the user to detach and
+  run `herdr update`. blood-tui adds the card from `prefix+u`, the header badge and the startup toast: the release notes of
   every newer stable release (cached in `update-check.json`), the official installer run locally with
-  `HC_TUI_SKIP_CORE=1` into the running binary's directory, a `--version` check before `done`, and an in-place `exec`
+  `BLOOD_TUI_SKIP_CORE=1` into the running binary's directory, a `--version` check before `done`, and an in-place `exec`
   restart. The modal frame, typography, markdown styling, the shell badges and the `NAVIGATE` status are ported from the
   reference, and so is the managed-install refusal: a mise, Homebrew, Nix, cargo or dev-build binary gets no `↵ update`,
-  and `hc-tui --upgrade` refuses with the channel's own command (`mise upgrade --bump github:followcat/hc-tui`;
-  `brew upgrade hc-tui` only when the binary is already a Homebrew keg — core and cask have no formula) unless
-  `HC_TUI_INSTALL_DIR` is set explicitly. The card is reached through `prefix+u`, the badge and the `● menu` launcher.
+  and `blood-tui --upgrade` refuses with the channel's own command (`mise upgrade --bump github:Walkercito/blood-tui`;
+  `brew upgrade blood-tui` only when the binary is already a Homebrew keg — core and cask have no formula) unless
+  `BLOOD_TUI_INSTALL_DIR` is set explicitly. The card is reached through `prefix+u`, the badge and the `● menu` launcher.
   When an update and a pending restart are both known, the restart hint wins: the badge shows `↻v`, not `↑v`, because
   the restart is what blocks the new version.
 - **Waiting status overlay.** Deliberate: the reference has no Waiting
-  state. hc-tui adds `AgentStatus::Waiting` between Working and Idle in
+  state. blood-tui adds `AgentStatus::Waiting` between Working and Idle in
   display priority — `◌`/`waiting`/peach in every status surface — but
   never as a core word: it overlays a *shown* `Idle` (and, for
   `claude-code`, a shown `Working`) only while probe
@@ -1077,7 +1077,7 @@ Everything else on the compared surfaces still diffs normally.
   agents with no background work in flight, every rendered cell is
   identical to the reference.
 - **Workspace drag.** herdr moves workspaces in its server's session. hc has no
-  workspace order, so hc-tui keeps its own in the shared layout document and
+  workspace order, so blood-tui keeps its own in the shared layout document and
   leaves `herdr-app` as it is. These details differ from the reference:
   - A linked worktree whose checkout is not open is listed on its own and can
     be dragged.
@@ -1116,7 +1116,7 @@ Everything else on the compared surfaces still diffs normally.
 
 - **`keys.command` `type = "plugin_action"`.** hc advertises no plugin
   runtime and no `plugin.*` methods, so a plugin keybind cannot invoke
-  anything. hc-tui shows the reference's unavailable notice ("Plugin
+  anything. blood-tui shows the reference's unavailable notice ("Plugin
   actions unavailable") with a hc-specific body explaining that hc has no
   plugin runtime, rather than attempting an RPC.
 - **Popup terminal input.** Keyboard input is modal like the reference:
@@ -1133,18 +1133,18 @@ Everything else on the compared surfaces still diffs normally.
   popup selection. This is a client-side float feature, not core behavior.
 - **Persistent floats.** Where a `type = "popup"` command is a bare
   interactive shell (the documented `exec "${SHELL:-sh}"` example), or
-  `persistent = true` is set, hc-tui deliberately diverges from the
+  `persistent = true` is set, blood-tui deliberately diverges from the
   reference: the float belongs to its tab, Alt+F-style toggling hides
   and shows it, and a tab switch parks it — program alive — instead of
   closing it. It dies with its program or its owning tab/workspace. The
-  reference kills any popup on a tab switch; hc-tui keeps that behavior
+  reference kills any popup on a tab switch; blood-tui keeps that behavior
   only for popup commands that are not interactive shells. Persistent
   float percentage geometry is another deliberate client divergence:
   percentages are shares of the whole host window (so a centered float
   may cover side chrome), while explicit cell counts remain exact.
 - **`type = "pane"` zoom.** The reference splits the focused pane
   horizontally and marks the new pane `zoomed` (a full-tab overlay).
-  hc-tui performs the same through `Change::Split { vertical: false,
+  blood-tui performs the same through `Change::Split { vertical: false,
   zoomed: true }` in the layout-document CAS.
 - **Peek.** hc has no `terminal.peek` request: the agent-menu Peek item
   opens an observe-only attach on the terminal, drawn as the reference's
@@ -1172,13 +1172,13 @@ Everything else on the compared surfaces still diffs normally.
   outside presses keep their behavior.
 - **Command-pane unwind.** The reference registers `pane`/`popup`
   command terminals as `overlay_panes` and removes the split, restores
-  the previous focus and clears zoom when the command exits. hc-tui
+  the previous focus and clears zoom when the command exits. blood-tui
   matches by tracking the created terminal (`Written.created`), marking
   it `rm`-ephemeral, and on exit issuing `Action::Forget` plus a layout
   CAS that drops the node and restores `previous`/clears `zoomed`.
 - **Covered-pane sizes under zoom.** The reference resizes only the
   zoomed pane; covered panes keep their pre-zoom geometry for the whole
-  overlay. hc-tui replicates this two ways: covered panes retain their
+  overlay. blood-tui replicates this two ways: covered panes retain their
   silent `SizeLease` at the last allocation so they never go observe-only
   (a leaderless attach would reflow to the core's 200×120 headless
   size), and while a layout write is in flight (`pending_actions > 0`)
@@ -1190,21 +1190,21 @@ Everything else on the compared surfaces still diffs normally.
   ratatui cells before drawing any overlay, and its `u16_to_modifier`
   conversion drops the extended underline-style bits — curly/squiggly
   underlines beneath a popup, navigator, help, settings or menu render
-  as plain `4`. hc-tui strips the same `0xf000` nibble on every overlay
+  as plain `4`. blood-tui strips the same `0xf000` nibble on every overlay
   path; the popup/peek path was missing it until this slice (four cells
   of fixture `curl` text differed at 65 columns).
 - **Ephemeral tab naming.** Splitting an unlabeled tab promotes its
   `herdr.tab` label to a random 128-bit hex identity (`opaque_id()`).
   `herdr.tab` is a grouping key *and* the display name for explicit
-  labels (e.g. `zulu`), so hc-tui suppresses only the generated
+  labels (e.g. `zulu`), so blood-tui suppresses only the generated
   32-hex-digit form — otherwise the command pane's tab renders its
   identity as a visible name the reference never shows.
-- **Herdr-app space and tab names.** Deliberate: hc-tui names an unnamed
+- **Herdr-app space and tab names.** Deliberate: blood-tui names an unnamed
   herdr-app space and tab the way the herdr app does, so one layout reads
   the same in both. The space takes the folder its first terminal works in
   now (the foreground process's cwd, else the shell's) rather than the
   folder it was created in. An unnamed tab — an app tab or one opened
-  from hc-tui — takes its lead agent's terminal title, activity glyph
+  from blood-tui — takes its lead agent's terminal title, activity glyph
   stripped, unless the title is empty, a path, a `user@host`, the
   terminal address or the program's own name. Failing that it shows the
   job in the foreground of its first live terminal by the name it was
@@ -1212,7 +1212,7 @@ Everything else on the compared surfaces still diffs normally.
   names as a version), and only with no live job does it keep its
   number. A name someone gave still wins, and spaces outside the
   herdr-app document keep the reference names.
-- **Workspaces hc-tui creates follow their terminal.** As the reference
+- **Workspaces blood-tui creates follow their terminal.** As the reference
   (`display_name_from_terminals`, `focused_pane_cwd_in_workspace`,
   `resolved_new_workspace_cwd_from_tab`): a workspace whose name nobody
   chose (it kept the suggested label, or was promoted unnamed) takes the

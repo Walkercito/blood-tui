@@ -20,7 +20,7 @@ def run(args):
     core = Core(args.hc, args.config, args.out)
     proxy = phone = None
     result = {'passed': False, 'checks': [], 'cleanup': {},
-              'candidate_sha256': digest(args.hc_tui), 'core_sha256': digest(args.hc),
+              'candidate_sha256': digest(args.blood_tui), 'core_sha256': digest(args.hc),
               'config_sha256': digest(args.config), 'decoder_sha256': digest(args.decoder)}
     try:
         core.start()
@@ -31,8 +31,8 @@ def run(args):
         wait_program(core, program)
         path = core.root / 'r/client-proxy.sock'
         proxy = Proxy(path, core.endpoint)
-        env = dict(core.env, HC_SOCKET=str(path))
-        core.ui = Pty([str(args.hc_tui), '--session', core.session], env,
+        env = dict(core.env, BC_SOCKET=str(path))
+        core.ui = Pty([str(args.blood_tui), '--session', core.session], env,
                       core.cwd, 120, 40, cell_px=(10, 20))
         core.ui.keyboard_flags_reply = 7
         core.ui.sgr_pixel_mouse_reply = 2
@@ -185,10 +185,10 @@ def run(args):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ['hc', 'hc-tui', 'config', 'decoder', 'out']:
+    for name in ['hc', 'blood-tui', 'config', 'decoder', 'out']:
         p.add_argument('--' + name, type=Path, required=True)
     args = p.parse_args()
-    for name in ['hc', 'hc_tui', 'config', 'decoder']:
+    for name in ['hc', 'blood_tui', 'config', 'decoder']:
         setattr(args, name, getattr(args, name).resolve(strict=True))
     args.out = args.out.resolve()
     assert not args.out.is_relative_to(REPO), 'captures must be outside the repository'

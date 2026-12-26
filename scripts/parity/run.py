@@ -40,7 +40,7 @@ def checkpoint(owner, name, size, decoder):
 
 
 def differences(reference, candidate, checkpoint=None):
-    # Documented hc-tui additions are excused by exact cell in checks.py;
+    # Documented blood-tui additions are excused by exact cell in checks.py;
     # everything else on the frame is still compared.
     known = {(row, column) for cells in known_differences(reference, candidate).values()
              for row, column in cells}
@@ -117,7 +117,7 @@ def one_size(args, size, binary):
         reference.ui.sgr_pixel_mouse_reply = 2
         reference.ready()
         reference_programs = prepare_reference(reference, reference_paths, labelled=not repository_scenario)
-        core.ui = Pty([str(args.hc_tui), '--session', core.session], core.env,
+        core.ui = Pty([str(args.blood_tui), '--session', core.session], core.env,
                       core.cwd, *size, cell_px=(10, 20))
         core.ui.keyboard_flags_reply = 7
         core.ui.sgr_pixel_mouse_reply = 2
@@ -449,7 +449,7 @@ def one_size(args, size, binary):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hc', type=Path, required=True)
-    parser.add_argument('--hc-tui', type=Path, required=True)
+    parser.add_argument('--blood-tui', type=Path, required=True)
     parser.add_argument('--reference-manifest', type=Path, required=True)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--decoder', type=Path, required=True)
@@ -460,7 +460,7 @@ def main():
     parser.add_argument('--host-program', choices=['wezterm', 'alacritty'])
     parser.add_argument('--smoke', action='store_true', help='baseline only; not an acceptance run')
     args = parser.parse_args()
-    for field in ['hc', 'hc_tui', 'config', 'decoder', 'reference_manifest']:
+    for field in ['hc', 'blood_tui', 'config', 'decoder', 'reference_manifest']:
         setattr(args, field, getattr(args, field).resolve(strict=True))
     parsed_config = tomllib.loads(args.config.read_text())
     if parsed_config.get('theme'):
@@ -482,7 +482,7 @@ def main():
     binary = Path(info['binary']).resolve(strict=True)
     assert digest(binary) == info['sha256'], 'reference binary provenance mismatch'
     metadata = {'reference_revision': REFERENCE, 'reference_sha256': digest(binary),
-                'candidate_sha256': digest(args.hc_tui), 'core_sha256': digest(args.hc),
+                'candidate_sha256': digest(args.blood_tui), 'core_sha256': digest(args.hc),
                 'config_sha256': digest(args.config), 'decoder_sha256': digest(args.decoder),
                 'smoke': args.smoke, 'scenario': args.scenario, 'host_program': args.host_program,
                 'harness_sha256': {path.name:digest(path) for path in Path(__file__).parent.glob('*.py')},
