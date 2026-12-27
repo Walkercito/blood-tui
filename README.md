@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/icon.svg" alt="blood-tui icon" width="128">
+
 # blood-tui
 
 `blood-tui` is the terminal UI for
