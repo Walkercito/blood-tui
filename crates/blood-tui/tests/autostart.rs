@@ -321,7 +321,10 @@ fn an_answering_socket_never_starts_a_core() {
 )]
 fn a_missing_hc_shows_the_install_notice() {
     let scratch = ScratchEnv::new();
-    let mut pty = spawn_tui(&scratch, &[], "hctui-test-scratch", &[]);
+    // Keep the system PATH out of reach: a POSIX `bc` calculator installed
+    // there is not the blood-core binary this test wants missing.
+    let bin = scratch.root.join("bin").display().to_string();
+    let mut pty = spawn_tui(&scratch, &[], "hctui-test-scratch", &[("PATH", &bin)]);
     let mut vt = Vt::new(COLS, ROWS, 4096);
     until_screen(
         &pty,
