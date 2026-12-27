@@ -142,10 +142,16 @@ esac
 # --- bc core ---------------------------------------------------------------
 # blood-tui starts its own core, but bc must be installed first — a new user
 # gets the whole thing in one command.
+# A POSIX `bc` calculator is not blood-core. Check its version banner.
+is_blood_core() {
+    [ -x "$1" ] && "$1" --version 2>/dev/null | grep -q '^blood-core '
+}
 have_bc() {
-    command -v bc >/dev/null 2>&1 \
-        || [ -x "$INSTALL_DIR/bc" ] \
-        || [ -x "${HOME:-}/.local/bin/bc" ]
+    on_path=$(command -v bc 2>/dev/null || true)
+    for candidate in "$on_path" "$INSTALL_DIR/bc" "${HOME:-}/.local/bin/bc"; do
+        [ -n "$candidate" ] && is_blood_core "$candidate" && return 0
+    done
+    return 1
 }
 if [ "${BLOOD_TUI_SKIP_CORE:-}" != "1" ] && ! have_bc; then
     echo "installing the bc core with the official installer"

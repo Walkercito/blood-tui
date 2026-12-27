@@ -67,7 +67,10 @@ make_release v9.9.9 9.9.9 x86_64-unknown-linux-musl
 # other fails — neither touches the network.
 cat >"$FIX/core-install.sh" <<'EOF'
 #!/bin/sh
-echo fake-bc >"$BLOOD_TUI_INSTALL_DIR/bc"
+cat >"$BLOOD_TUI_INSTALL_DIR/bc" <<'CORE'
+#!/bin/sh
+echo "blood-core 0.1.1"
+CORE
 chmod 755 "$BLOOD_TUI_INSTALL_DIR/bc"
 EOF
 cat >"$FIX/core-fail.sh" <<'EOF'
@@ -276,7 +279,7 @@ st=$?
 # Present in any of the three places -> no core install.
 extrabin=$work/extra-bin
 mkdir -p "$extrabin"
-printf '#!/bin/sh\n' >"$extrabin/bc"
+printf '#!/bin/sh\necho "blood-core 0.1.1"\n' >"$extrabin/bc"
 chmod 755 "$extrabin/bc"
 out=$(run core-onpath Linux x86_64 BLOOD_TUI_VERSION=v0.1.0 \
     PATH="$extrabin:$BIN:$SYSBIN")
@@ -287,7 +290,7 @@ st=$?
     || bad "bc on PATH — exit $st: $out"
 
 mkdir -p "$work/core-indir"
-printf '#!/bin/sh\n' >"$work/core-indir/bc"
+printf '#!/bin/sh\necho "blood-core 0.1.1"\n' >"$work/core-indir/bc"
 chmod 755 "$work/core-indir/bc"
 out=$(run core-indir Linux x86_64 BLOOD_TUI_VERSION=v0.1.0)
 st=$?
@@ -296,7 +299,7 @@ st=$?
     || bad "bc in install dir — exit $st: $out"
 
 mkdir -p "$work/home-hc/.local/bin"
-printf '#!/bin/sh\n' >"$work/home-hc/.local/bin/bc"
+printf '#!/bin/sh\necho "blood-core 0.1.1"\n' >"$work/home-hc/.local/bin/bc"
 chmod 755 "$work/home-hc/.local/bin/bc"
 out=$(run core-localbin Linux x86_64 BLOOD_TUI_VERSION=v0.1.0 HOME="$work/home-hc")
 st=$?
@@ -304,6 +307,18 @@ st=$?
     && case "$out" in *"installing the bc core"*) false ;; *) true ;; esac; } \
     && ok "bc in ~/.local/bin skips the core installer" \
     || bad "bc in ~/.local/bin — exit $st: $out"
+
+# A POSIX bc calculator is not blood-core; it must not skip the core install.
+foreignbin=$work/foreign-bin
+mkdir -p "$foreignbin"
+printf '#!/bin/sh\necho "bc 1.07.1"\nexit 1\n' >"$foreignbin/bc"
+chmod 755 "$foreignbin/bc"
+out=$(run core-foreign Linux x86_64 BLOOD_TUI_VERSION=v0.1.0 \
+    PATH="$foreignbin:$BIN:$SYSBIN")
+st=$?
+[ $st -eq 0 ] && [ -x "$work/core-foreign/bc" ] \
+    && want "foreign bc on PATH still installs the core" "$out" "installing the bc core" \
+    || bad "foreign bc on PATH — exit $st: $out"
 
 # Opt-out skips it too.
 out=$(run core-skip Linux x86_64 BLOOD_TUI_VERSION=v0.1.0 BLOOD_TUI_SKIP_CORE=1)
