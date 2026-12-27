@@ -37,7 +37,7 @@ containers, on headless servers, or over plain SSH.
 
 ## Start
 
-Install `blood-core` (`bc`) and `blood-tui`:
+Linux only (x86_64 or aarch64). Install `blood-core` (`bc`) and `blood-tui`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Walkercito/blood-tui/main/scripts/install.sh | sh

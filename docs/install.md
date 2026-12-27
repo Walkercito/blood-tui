@@ -3,12 +3,12 @@
 blood-tui is a single binary. It talks to the `bc` core: see
 [blood-core](https://github.com/Walkercito/blood-core).
 
+`blood-core` is Linux only, so releases cover Linux x86_64 and aarch64.
+
 | Platform | Archive target |
 |---|---|
 | Linux x86_64 | `x86_64-unknown-linux-musl` (static) |
 | Linux aarch64 | `aarch64-unknown-linux-musl` (static) |
-| macOS arm64 | `aarch64-apple-darwin` |
-| macOS Intel | `x86_64-apple-darwin` |
 
 ## Install script
 
@@ -53,7 +53,7 @@ nix run github:Walkercito/blood-tui             # try it
 nix profile add github:Walkercito/blood-tui     # install it
 ```
 
-Linux only, x86_64 and aarch64: the flake has no macOS package yet, so use another way to install there. It builds
+Linux only, x86_64 and aarch64. It builds
 blood-tui from source, which takes a few minutes. Append a tag, such as `github:Walkercito/blood-tui/v0.2.0`, to stay on one
 release. It does not install the `bc` core; nixpkgs has it as `blood-core`.
 

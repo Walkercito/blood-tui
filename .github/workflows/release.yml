@@ -28,8 +28,6 @@ jobs:
           # Native arm runner: zig cc as linker fails on the erratum
           # flag CI's rustc adds (-Wl,--fix-cortex-a53-843419).
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, ztarget: aarch64-linux-musl }
-          - { os: macos-latest, target: aarch64-apple-darwin, ztarget: "" }
-          - { os: macos-latest, target: x86_64-apple-darwin, ztarget: x86_64-macos }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
